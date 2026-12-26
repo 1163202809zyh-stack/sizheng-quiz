@@ -1,0 +1,4053 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#c0402f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Python刷题">
+<meta name="format-detection" content="telephone=no">
+<title>思修刷题 · 期末题库</title>
+<meta name="application-name" content="思修刷题">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNjMDQwMmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjdhNGEiLz4KICA8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0idXJsKCNnKSIvPgogIDx0ZXh0IHg9IjMyIiB5PSI0NCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgU2ltSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjM0IgogICAgICAgIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaAnTwvdGV4dD4KPC9zdmc+Cg==">
+<style>
+﻿/* ==========================================================================
+   Python 刷题 · mobile-first styles
+   ========================================================================== */
+
+:root {
+  --brand: #c0402f;
+  --brand-2: #dc6a3f;
+  --brand-soft: #fdecea;
+  --ok: #12b981;
+  --ok-soft: #e6f9f2;
+  --bad: #f04452;
+  --bad-soft: #feecee;
+  --warn: #f59e0b;
+
+  --bg: #f3f5fa;
+  --bg-2: #e9edf7;
+  --card: #ffffff;
+  --card-2: #f7f8fc;
+  --text: #171a23;
+  --text-2: #5b6274;
+  --text-3: #8b91a3;
+  --line: #e6e9f2;
+  --shadow: 0 1px 2px rgba(20, 24, 40, .04), 0 8px 24px -12px rgba(20, 24, 40, .18);
+  --shadow-lg: 0 2px 6px rgba(20, 24, 40, .06), 0 24px 48px -20px rgba(20, 24, 40, .3);
+
+  --code-bg: #1c2030;
+  --code-fg: #e8ecf7;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --tap: 44px;
+  --font-scale: 1;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --nav-h: 60px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #ef7a6b;
+    --brand-2: #f0a35e;
+    --brand-soft: #2e1714;
+    --ok: #34d399;
+    --ok-soft: #10291f;
+    --bad: #fb7185;
+    --bad-soft: #2c1419;
+    --bg: #0e1016;
+    --bg-2: #151824;
+    --card: #171a24;
+    --card-2: #1d2130;
+    --text: #eef1f8;
+    --text-2: #a8afc2;
+    --text-3: #767d92;
+    --line: #262b3a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 2px 8px rgba(0, 0, 0, .35), 0 28px 56px -24px #000;
+    --code-bg: #0b0e16;
+    --code-fg: #dfe5f5;
+  }
+}
+
+:root[data-theme="dark"] {
+  --brand: #ef7a6b;
+  --brand-2: #f0a35e;
+  --brand-soft: #2e1714;
+  --ok: #34d399;
+  --ok-soft: #10291f;
+  --bad: #fb7185;
+  --bad-soft: #2c1419;
+  --bg: #0e1016;
+  --bg-2: #151824;
+  --card: #171a24;
+  --card-2: #1d2130;
+  --text: #eef1f8;
+  --text-2: #a8afc2;
+  --text-3: #767d92;
+  --line: #262b3a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -14px rgba(0, 0, 0, .6);
+  --shadow-lg: 0 2px 8px rgba(0, 0, 0, .35), 0 28px 56px -24px #000;
+  --code-bg: #0b0e16;
+  --code-fg: #dfe5f5;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  font-size: calc(15px * var(--font-scale));
+  line-height: 1.62;
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: var(--brand); text-decoration: none; }
+
+.app { max-width: 620px; margin: 0 auto; min-height: 100vh; }
+
+/* ---------------------------------------------------------------- top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(10px + var(--safe-t)) 16px 10px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.topbar.bordered { border-bottom-color: var(--line); }
+.topbar h1 { font-size: 1.06rem; margin: 0; font-weight: 700; letter-spacing: .2px; }
+.topbar .sub { font-size: .72rem; color: var(--text-3); margin-left: 2px; }
+.topbar .grow { flex: 1; }
+
+.icon-btn {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 12px; color: var(--text-2);
+  background: transparent; transition: background .15s, color .15s;
+}
+.icon-btn:active { background: var(--card-2); }
+.icon-btn svg { width: 21px; height: 21px; }
+
+.page { padding: 4px 16px calc(28px + var(--safe-b)); }
+.page.with-nav { padding-bottom: calc(var(--nav-h) + 26px + var(--safe-b)); }
+
+/* ---------------------------------------------------------------- cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+
+.hero {
+  position: relative; overflow: hidden;
+  margin-top: 6px; padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #fff;
+  box-shadow: 0 18px 34px -18px color-mix(in srgb, var(--brand) 70%, transparent);
+}
+.hero::after {
+  content: ""; position: absolute; right: -46px; top: -60px;
+  width: 190px; height: 190px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+}
+.hero::before {
+  content: ""; position: absolute; right: 34px; bottom: -70px;
+  width: 130px; height: 130px; border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+}
+.hero .kicker { font-size: .74rem; opacity: .86; letter-spacing: .4px; }
+.hero .big { font-size: 1.62rem; font-weight: 800; letter-spacing: .2px; margin: 2px 0 10px; }
+.hero .big small { font-size: .8rem; font-weight: 500; opacity: .85; margin-left: 4px; }
+.hero .bar { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, .26); overflow: hidden; }
+.hero .bar i { display: block; height: 100%; border-radius: 99px; background: #fff; width: 0; transition: width .7s cubic-bezier(.22, 1, .36, 1); }
+.hero .row { display: flex; gap: 16px; margin-top: 12px; font-size: .78rem; opacity: .95; }
+.hero .row b { font-weight: 700; font-size: .92rem; }
+
+/* ---------------------------------------------------------------- quick grid */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.quick button {
+  display: flex; align-items: center; gap: 11px;
+  padding: 13px 13px; border-radius: 16px; text-align: left;
+  background: var(--card); box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  transition: transform .12s ease, box-shadow .2s;
+  min-width: 0; overflow: hidden;
+}
+.quick button:active { transform: scale(.975); }
+.quick .qi {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--brand-soft); color: var(--brand); flex: none;
+}
+.quick .qi svg { width: 19px; height: 19px; }
+.quick .qb { flex: 1; min-width: 0; }
+.quick .qt { font-weight: 650; font-size: .92rem; line-height: 1.25; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick .qs { font-size: .71rem; color: var(--text-3); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick .q1 .qi { background: var(--brand-soft); color: var(--brand); }
+.quick .q2 .qi { background: #fff4e5; color: #f59e0b; }
+.quick .q3 .qi { background: var(--bad-soft); color: var(--bad); }
+.quick .q4 .qi { background: #fdf1d8; color: #d4a017; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .quick .q2 .qi { background: #2a2011; }
+  :root:not([data-theme="light"]) .quick .q4 .qi { background: #2b2410; }
+}
+:root[data-theme="dark"] .quick .q2 .qi { background: #2a2011; }
+:root[data-theme="dark"] .quick .q4 .qi { background: #2b2410; }
+
+/* ---------------------------------------------------------------- sections */
+.sec-head {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 26px 2px 10px;
+}
+.sec-head h2 { font-size: .95rem; margin: 0; font-weight: 700; letter-spacing: .2px; }
+.sec-head span { font-size: .74rem; color: var(--text-3); margin-left: auto; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row-card {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 14px; border-radius: 15px; text-align: left;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  box-shadow: var(--shadow);
+  transition: transform .12s ease;
+}
+.row-card:active { transform: scale(.985); }
+.row-card .ic {
+  width: 34px; height: 34px; border-radius: 10px; flex: none;
+  display: grid; place-items: center; font-size: .82rem; font-weight: 700;
+  background: var(--brand-soft); color: var(--brand);
+}
+.row-card .body { flex: 1; min-width: 0; }
+.row-card .name { font-weight: 640; font-size: .93rem; display: flex; align-items: center; gap: 6px; }
+.row-card .meta { font-size: .72rem; color: var(--text-3); margin-top: 2px; }
+.row-card .prog { display: block; height: 4px; border-radius: 99px; background: color-mix(in srgb, var(--text) 8%, transparent); overflow: hidden; margin-top: 7px; }
+.row-card .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), var(--brand-2)); border-radius: 99px; transition: width .5s; }
+.row-card .chev { color: var(--text-3); flex: none; }
+.row-card .chev svg { width: 18px; height: 18px; display: block; }
+
+.chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.chip-card {
+  display: flex; flex-direction: column; gap: 3px; align-items: flex-start;
+  padding: 11px 13px; border-radius: 14px; text-align: left;
+  background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  box-shadow: var(--shadow);
+}
+.chip-card:active { transform: scale(.98); }
+.chip-card .t { font-size: .86rem; font-weight: 620; }
+.chip-card .n { font-size: .7rem; color: var(--text-3); }
+.chip-card .mini { display: block; width: 100%; height: 3px; border-radius: 9px; background: color-mix(in srgb, var(--text) 8%, transparent); margin-top: 4px; overflow: hidden; }
+.chip-card .mini i { display: block; height: 100%; background: var(--brand); width: 0; }
+
+/* ---------------------------------------------------------------- bottom nav */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: flex; justify-content: center;
+  padding-bottom: var(--safe-b);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: saturate(1.6) blur(16px);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  border-top: 1px solid var(--line);
+}
+.nav .inner { display: flex; width: 100%; max-width: 620px; }
+.nav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  height: var(--nav-h); justify-content: center;
+  color: var(--text-3); font-size: .66rem; font-weight: 600;
+  transition: color .15s;
+}
+.nav a svg { width: 21px; height: 21px; }
+.nav a.on { color: var(--brand); }
+
+/* ---------------------------------------------------------------- quiz */
+.quiz-head {
+  position: sticky; top: 0; z-index: 20;
+  padding: calc(8px + var(--safe-t)) 12px 8px 8px;
+  display: flex; align-items: center; gap: 8px;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.quiz-head .count { font-size: .82rem; font-variant-numeric: tabular-nums; color: var(--text-2); font-weight: 650; }
+.quiz-head .count b { color: var(--text); font-size: .95rem; }
+.quiz-head .star { margin-left: auto; color: var(--text-3); }
+.quiz-head .star.on { color: #f6b73c; }
+.quiz-progress { height: 3px; background: var(--bg-2); }
+.quiz-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); width: 0; transition: width .35s ease; }
+
+.q-wrap { padding: 14px 16px calc(140px + var(--safe-b)); }
+.q-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .68rem; font-weight: 650; letter-spacing: .2px;
+  padding: 3px 8px; border-radius: 7px;
+  background: var(--brand-soft); color: var(--brand);
+}
+.tag.gray { background: var(--card-2); color: var(--text-2); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+
+.stem {
+  font-size: 1.02rem; line-height: 1.72; letter-spacing: .1px;
+  word-break: break-word; white-space: pre-wrap;
+}
+.stem .ln-code {
+  display: inline-block; font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  font-size: .88em; background: var(--card-2); border-radius: 6px;
+  padding: 1px 6px; margin: 2px 0; white-space: pre-wrap;
+  border: 1px solid var(--line);
+}
+.stem .blank-ul, .stem .ul { color: var(--brand); font-weight: 700; letter-spacing: 1px; }
+
+.code-block {
+  position: relative; margin: 12px 0 2px; padding: 13px 14px;
+  background: var(--code-bg); color: var(--code-fg);
+  border-radius: 14px; overflow-x: auto;
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  font-size: .84rem; line-height: 1.62;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+  -webkit-overflow-scrolling: touch;
+}
+.code-block pre { margin: 0; font: inherit; white-space: pre-wrap; word-break: break-word; }
+.code-block .cm { color: #7f8aa8; font-style: italic; }
+.code-block .st { color: #9ae6b4; }
+.code-block .kw { color: #94a7ff; }
+.code-block .bi { color: #f6c177; }
+.code-block .nm { color: #f7a6c4; }
+.code-block .mk {
+  display: block; color: #ffd479; background: rgba(255, 212, 121, .1);
+  border-left: 2px solid #ffd479; margin: 2px -14px; padding: 0 12px;
+  font-size: .78rem; letter-spacing: .4px;
+}
+.code-block .ul { color: #ffd479; font-weight: 700; }
+
+.opts { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+.opt {
+  display: flex; align-items: flex-start; gap: 11px;
+  padding: 13px 14px; border-radius: 15px; text-align: left; width: 100%;
+  background: var(--card); border: 1.5px solid var(--line);
+  box-shadow: var(--shadow); transition: transform .12s, border-color .18s, background .18s;
+}
+.opt:active { transform: scale(.99); }
+.opt .k {
+  width: 26px; height: 26px; border-radius: 8px; flex: none; margin-top: 1px;
+  display: grid; place-items: center; font-weight: 750; font-size: .82rem;
+  background: var(--card-2); color: var(--text-2); transition: .18s;
+}
+.opt .t { flex: 1; min-width: 0; white-space: pre-wrap; word-break: break-word; font-size: .95rem; }
+.opt.sel { border-color: var(--brand); background: color-mix(in srgb, var(--brand-soft) 60%, var(--card)); }
+.opt.ok { border-color: var(--ok); background: var(--ok-soft); }
+.opt.ok .k { background: var(--ok); color: #fff; }
+.opt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.opt.bad .k { background: var(--bad); color: #fff; }
+.opt.dim { opacity: .55; }
+
+.judge-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 18px; }
+.judge {
+  padding: 20px 10px; border-radius: 16px; font-size: 1.05rem; font-weight: 700;
+  background: var(--card); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  transition: transform .12s;
+}
+.judge:active { transform: scale(.98); }
+.judge svg { width: 26px; height: 26px; }
+.judge.t svg { color: var(--ok); }
+.judge.f svg { color: var(--bad); }
+.judge.ok { border-color: var(--ok); background: var(--ok-soft); }
+.judge.bad { border-color: var(--bad); background: var(--bad-soft); }
+.judge.dim { opacity: .5; }
+
+.blank-box { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.blank-item label { font-size: .74rem; color: var(--text-2); font-weight: 650; margin-bottom: 5px; display: block; }
+.blank-item input {
+  width: 100%; padding: 12px 14px; border-radius: 13px;
+  border: 1.5px solid var(--line); background: var(--card);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .95rem;
+  outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.blank-item input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
+.blank-item input.ok { border-color: var(--ok); background: var(--ok-soft); }
+.blank-item input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.blank-item .hint { font-size: .74rem; margin-top: 5px; color: var(--text-3); }
+.blank-item .hint b { color: var(--ok); font-weight: 650; }
+
+.answer-card {
+  margin-top: 16px; padding: 14px; border-radius: 15px;
+  background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.answer-card h3 { margin: 0 0 8px; font-size: .82rem; letter-spacing: .3px; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.answer-card h3 svg { width: 15px; height: 15px; }
+.answer-line { font-family: ui-monospace, Consolas, monospace; font-size: .88rem; padding: 7px 10px; border-radius: 9px; background: var(--card-2); margin-top: 6px; white-space: pre-wrap; word-break: break-word; border-left: 3px solid var(--ok); }
+.answer-line .lb { color: var(--text-3); font-family: inherit; font-size: .74rem; margin-right: 6px; }
+.answer-alt { font-size: .76rem; color: var(--text-3); margin-top: 4px; }
+.exp-text { margin-top: 10px; font-size: .86rem; color: var(--text-2); white-space: pre-wrap; }
+.exp-text code, .ans-inline { font-family: ui-monospace, Consolas, monospace; background: var(--card-2); padding: 1px 5px; border-radius: 5px; font-size: .86em; }
+
+.feedback {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 12px 16px calc(12px + var(--safe-b));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 32px -18px rgba(0, 0, 0, .3);
+  transform: translateY(130%);
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+  display: flex; align-items: center; gap: 12px;
+}
+.feedback.show { transform: translateY(0); }
+.feedback .fb-icon { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.feedback .fb-icon svg { width: 19px; height: 19px; }
+.feedback.ok .fb-icon { background: var(--ok-soft); color: var(--ok); }
+.feedback.bad .fb-icon { background: var(--bad-soft); color: var(--bad); }
+.feedback .fb-txt { flex: 1; min-width: 0; }
+.feedback .fb-txt b { display: block; font-size: .95rem; }
+.feedback .fb-txt span { font-size: .78rem; color: var(--text-2); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 46px; padding: 0 20px; border-radius: 13px;
+  background: var(--brand); color: #fff; font-weight: 680; font-size: .95rem;
+  box-shadow: 0 10px 20px -12px var(--brand);
+  transition: transform .12s, filter .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .55; box-shadow: none; }
+.btn.block { width: 100%; }
+.btn.ghost { background: var(--card-2); color: var(--text); box-shadow: none; border: 1px solid var(--line); }
+.btn.danger { background: var(--bad); box-shadow: 0 10px 20px -12px var(--bad); }
+.btn.sm { height: 38px; padding: 0 14px; border-radius: 11px; font-size: .85rem; }
+.btn svg { width: 18px; height: 18px; }
+
+.quiz-actions { display: flex; gap: 10px; margin-top: 18px; }
+.quiz-actions .btn { flex: 1; }
+
+/* ---------------------------------------------------------------- pages */
+.empty { text-align: center; padding: 56px 20px; color: var(--text-3); }
+.empty svg { width: 54px; height: 54px; opacity: .5; margin-bottom: 10px; }
+.empty p { margin: 0; font-size: .88rem; }
+
+.wrong-item {
+  display: flex; gap: 11px; align-items: flex-start; width: 100%; text-align: left;
+  padding: 12px 13px; border-radius: 14px; background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); box-shadow: var(--shadow);
+}
+.wrong-item:active { transform: scale(.99); }
+.wrong-item .num { font-size: .68rem; color: var(--text-3); font-variant-numeric: tabular-nums; padding-top: 2px; width: 20px; flex: none; }
+.wrong-item .txt { flex: 1; min-width: 0; }
+.wrong-item .txt p { margin: 0; font-size: .88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wrong-item .tags { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+.wrong-item .chev { flex: none; color: var(--text-3); align-self: center; display: flex; }
+.wrong-item .chev svg { width: 17px; height: 17px; display: block; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-box { padding: 14px; border-radius: 16px; background: var(--card); border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); box-shadow: var(--shadow); }
+.stat-box .v { font-size: 1.6rem; font-weight: 800; letter-spacing: .3px; line-height: 1.1; }
+.stat-box .l { font-size: .74rem; color: var(--text-3); margin-top: 3px; }
+.stat-box .v small { font-size: .8rem; font-weight: 600; color: var(--text-3); margin-left: 2px; }
+
+.bar-row { margin-top: 12px; }
+.bar-row .h { display: flex; align-items: baseline; justify-content: space-between; font-size: .82rem; }
+.bar-row .h span { color: var(--text-3); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.bar-row .b { height: 6px; border-radius: 9px; background: color-mix(in srgb, var(--text) 9%, transparent); margin-top: 6px; overflow: hidden; }
+.bar-row .b i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); width: 0; transition: width .6s; }
+
+.settings-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 4px; border-bottom: 1px solid var(--line);
+}
+.settings-row:last-child { border-bottom: 0; }
+.settings-row .t { flex: 1; font-size: .92rem; }
+.settings-row .t small { display: block; font-size: .72rem; color: var(--text-3); font-weight: 400; }
+.seg { display: inline-flex; background: var(--card-2); border-radius: 10px; padding: 3px; gap: 2px; }
+.seg button { padding: 6px 1px; width: 40px; border-radius: 8px; font-size: .78rem; color: var(--text-2); font-weight: 600; }
+.seg button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+.switch { width: 48px; height: 28px; border-radius: 99px; background: var(--bg-2); position: relative; transition: background .2s; flex: none; }
+.switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); transition: transform .2s; }
+.switch.on { background: var(--brand); }
+.switch.on i { transform: translateX(20px); }
+
+.search-box {
+  display: flex; align-items: center; gap: 9px; padding: 0 13px;
+  height: 44px; border-radius: 13px; background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--shadow); margin-top: 4px;
+}
+.search-box svg { width: 18px; height: 18px; color: var(--text-3); flex: none; }
+.search-box input { flex: 1; border: 0; outline: none; background: none; font-size: .92rem; }
+
+/* ---------------------------------------------------------------- toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(90px + var(--safe-b)); transform: translate(-50%, 14px);
+  background: rgba(20, 22, 32, .92); color: #fff; font-size: .84rem;
+  padding: 11px 18px; border-radius: 12px; z-index: 90; opacity: 0;
+  transition: opacity .22s, transform .22s; pointer-events: none; max-width: 84vw; text-align: center;
+  backdrop-filter: blur(8px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------------------------------------------------------------- result */
+.result-hero { text-align: center; padding: 26px 16px 8px; }
+.ring { width: 132px; height: 132px; margin: 0 auto 12px; position: relative; }
+.ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+.ring .val { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; font-weight: 800; letter-spacing: -.5px; }
+.result-hero h2 { margin: 6px 0 4px; font-size: 1.1rem; }
+.result-hero p { margin: 0; color: var(--text-2); font-size: .85rem; }
+
+/* ---------------------------------------------------------------- warn */
+.warn-card {
+  margin-top: 6px; padding: 12px 14px; border-radius: 14px;
+  background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 35%, transparent);
+  color: var(--bad); font-size: .84rem; line-height: 1.6;
+}
+.warn-card b { display: block; font-size: .9rem; margin-bottom: 2px; }
+.warn-card span { color: color-mix(in srgb, var(--bad) 80%, var(--text)); font-size: .78rem; }
+
+/* ---------------------------------------------------------------- fade in */
+.fade-in { animation: fadeIn .26s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (min-width: 640px) {
+  .app { max-width: 680px; }
+  .quick { grid-template-columns: repeat(4, 1fr); }
+  .chip-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+  <symbol id="i-wrong" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.09A1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.4 5.9.85-4.3 4.2 1 5.9L12 17.2l-5.2 2.75 1-5.9-4.3-4.2 5.9-.85Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2c0-.9 1-1.5 1.8-1l9 5.8c.8.5.8 1.6 0 2.1l-9 5.8c-.8.5-1.8-.1-1.8-1Z"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.6v2.6H14zM18 18h2.5v2.5H18zM14 20.5h2M20.5 14h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.8h6V7M6.5 7l.8 12.2A1.8 1.8 0 0 0 9 21h6a1.8 1.8 0 0 0 1.8-1.8L17.5 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a3 3 0 0 1 2 5.2A3 3 0 0 1 14 4h4.5A1.5 1.5 0 0 1 20 5.5v12a1.5 1.5 0 0 1-1.5 1.5H14a3 3 0 0 0-2 5"/><path d="M12 9.2V19"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M8 7.5 12 3.5l4 4"/><path d="M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/></symbol>
+</svg>
+
+<div id="app" class="app"></div>
+<div id="feedback" class="feedback"></div>
+<div id="toast" class="toast"></div>
+
+
+
+<script>
+window.QB={"v":1,"built":"2026-12-26","total":128,"counts":{"单选题":75,"判断题":53},"questions":[{"id":"q1","t":"single","label":"单选题","stem":"新时代是全体中华儿女勠力同心、奋力实现　　　的中国梦的时代。","chapter":"绪论","opts":["文化繁荣科技强盛","国家富强民族振兴","社会安定人民安康","中华民族伟大复兴"],"ans":0,"num":"1"},{"id":"q2","t":"single","label":"单选题","stem":"　　　就是要有崇高的理想信念，牢记使命，自信自励。","chapter":"绪论","opts":["立大志","明大德","成大才","担大任"],"ans":0,"num":"2"},{"id":"q3","t":"single","label":"单选题","stem":"下列哪一项不符合\"作为当代大学生，我们应当怎样做有理想有本领有担当的时代新人\"的要求?","chapter":"绪论","opts":["要锤炼高尚品格，崇德修身，启润青春","要有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取","要有崇高的理想信念，牢记使命，自信自励","着眼于当下利益，不惜牺牲学习时间外出兼职"],"ans":0,"num":"3"},{"id":"q4","t":"single","label":"单选题","stem":"　　　就是要有高强的本领才干，勤奋学习，全面发展。","chapter":"绪论","opts":["立大志","明大德","成大才","担大任"],"ans":0,"num":"4"},{"id":"q5","t":"single","label":"单选题","stem":"作为实现民族复兴的先锋力量，青年不懈追求的梦想始终与　　　的责任担当紧密相连。","chapter":"绪论","opts":["振兴中华","个人成才","安居乐业","崇德向善"],"ans":0,"num":"5"},{"id":"q6","t":"single","label":"单选题","stem":"　　　就是要有天下兴亡、匹夫有责的担当精神，讲求奉献，实干进取。","chapter":"绪论","opts":["立大志","明大德","成大才","担大任"],"ans":3,"num":"6"},{"id":"q7","t":"single","label":"单选题","stem":"新征程上，中华民族追梦之路更清晰、筑梦之基更坚实、圆梦之策更精准，正在意气风发向着全面建成社会主义现代化强国的　　　迈进。","chapter":"绪论","opts":["第一个百年奋斗目标","第二个百年奋斗目标","第三个百年奋斗目标","第四个百年奋斗目标"],"ans":1,"num":"7"},{"id":"q8","t":"single","label":"单选题","stem":"　　　就是要有锤炼高尚品格，崇德修身，启润青春。","chapter":"绪论","opts":["立大志","明大德","成大才","担大任"],"ans":1,"num":"8"},{"id":"q9","t":"single","label":"单选题","stem":"马克思指出，人的本质在其现实性上，是　　　。","chapter":"第一章 人生观","opts":["一切经济关系的总和","一切自然关系的总和","单个人所固有的抽象物","一切社会关系的总和"],"ans":0,"num":"1"},{"id":"q10","t":"single","label":"单选题","stem":"　　　是人的本质属性。","chapter":"第一章 人生观","opts":["自然属性","精神属性","社会属性","政治属性"],"ans":0,"num":"2"},{"id":"q11","t":"single","label":"单选题","stem":"人生观是通过人生目的、人生态度和人生价值三个方面体现出来的，其中人生观的核心是","chapter":"第一章 人生观","opts":["人生态度","人生目的","人生价值","人生意义"],"ans":1,"num":"3"},{"id":"q12","t":"single","label":"单选题","stem":"　　　为人们在社会生活中判断善恶、美丑、福祸、荣辱、利害提供基本准则。","chapter":"第一章 人生观","opts":["价值观","道德观","人生观","世界观"],"ans":0,"num":"1"},{"id":"q13","t":"single","label":"单选题","stem":"世界观决定人生观，有什么样的世界观，就会有什么样的人生观。因此，对人生意义的正确理解，需要建立在　　　的基础之上。","chapter":"第一章 人生观","opts":["对世界发展规律正确认识","对生产力和生产关系的正确认识","对个人、家庭和社会的正确认识","对人类普遍规律的正确认识"],"ans":0,"num":"2"},{"id":"q14","t":"single","label":"单选题","stem":"习近平总书记同青年大学生座谈时强调:“掌握了这把总钥匙，再来看看社会万象、人生历程，一切是非、正误、主次，一切真假、善恶、美丑，自然就洞若观火、清澈明了，自然就能作出正确判断、作出正确选择。”“这把总钥匙”指的是　　　。","chapter":"第一章 人生观","opts":["高尚的道德情操","树立正确的世界观、人生观、价值观","明确的人生目的","积极的人生态度"],"ans":1,"num":"3"},{"id":"q15","t":"single","label":"单选题","stem":"实现人生价值要从社会客观条件出发。人生价值是在　　　中实现的，人的创造力的形成、发展和发挥都要依赖于一定的社会客观条件。","chapter":"第一章 人生观","opts":["个人抱负","知行合一","生产关系","社会实践"],"ans":0,"num":"1"},{"id":"q16","t":"single","label":"单选题","stem":"　　　是生产资料私有制的产物，是资产阶级人生观的核心。","chapter":"第一章 人生观","opts":["拜金主义","享乐主义","个人主义","实用主义"],"ans":0,"num":"2"},{"id":"q17","t":"single","label":"单选题","stem":"拜金主义、享乐主义、极端个人主义等错误的人生观，没有正确把握个人与社会的辩证关系，忽视或否认　　　是人的存在和活动的本质属性，对人的需要的理解极端、狭隘和片面，其出发点和落脚点都是一己之私利。","chapter":"第一章 人生观","opts":["社会性","群体性","自然性","政治性"],"ans":0,"num":"3"},{"id":"q18","t":"single","label":"单选题","stem":"　　　是人的精神世界的核心，是人精神上的“钙”。","chapter":"第二章 理想信念","opts":["理想信念","中国传统文化","中华民族优秀传统美德","崇尚自由"],"ans":0,"num":"1"},{"id":"q19","t":"single","label":"单选题","stem":"如果说，现实是此岸，理想是彼岸，那么，联系二者的桥梁是　　　。","chapter":"第二章 理想信念","opts":["智慧","实践","能力","勤奋"],"ans":0,"num":"2"},{"id":"q20","t":"single","label":"单选题","stem":"信念的最高层次是　　　。","chapter":"第二章 理想信念","opts":["信仰","意识","理想","道德"],"ans":0,"num":"3"},{"id":"q21","t":"single","label":"单选题","stem":"个人理想与社会理想的关系实质是　　　。","chapter":"第二章 理想信念","opts":["个人与社会矛盾的体现","社会对个人的支撑体现","个人与社会关系在理想层面的反映","社会与个人互动关系的体现"],"ans":2,"num":"4"},{"id":"q22","t":"single","label":"单选题","stem":"马克思主义科学预测了未来社会的理想状态是　　　。","chapter":"第二章 理想信念","opts":["封建主义社会","三民主义社会","资本主义社会","共产主义社会"],"ans":0,"num":"1"},{"id":"q23","t":"single","label":"单选题","stem":"王守仁说:“志不立，天下无可成之事”，这说明　　　。","chapter":"第二章 理想信念","opts":["立鸿鹄志，做奋斗者","心怀“国之大者”","得其大者可以兼其小","自觉躬身实践，知行合一"],"ans":0,"num":"2"},{"id":"q24","t":"single","label":"单选题","stem":"中国特色社会主义最本质的特征是　　　。","chapter":"第二章 理想信念","opts":["中国共产党的领导","坚持武装斗争","坚持群众路线","马克思主义指导思想"],"ans":0,"num":"3"},{"id":"q25","t":"single","label":"单选题","stem":"　　　是我们立党立国、兴党兴国的根本指导思想。","chapter":"第二章 理想信念","opts":["社会主义","中国特色社会主义","共产主义","马克思主义"],"ans":0,"num":"4"},{"id":"q26","t":"single","label":"单选题","stem":"以下哪项案例最能体现“伟大团结精神”?","chapter":"第三章 中国精神","opts":["在抗日民族统一战线旗帜下，中国人民同仇敌忾、浴血奋战，取得抗日战争的伟大胜利。","京剧经典剧目《霸王别姬》巧妙融合唱念做打，展现精湛表演艺术与独特魅力。","徐霞客历经三十年游历大江南北，以坚韧精神撰写出不朽地理名著《徐霞客游记》。","齐白石晚年勇于变法创新，开创出别具一格的“红花墨叶”派绘画风格。"],"ans":0,"num":"1"},{"id":"q27","t":"single","label":"单选题","stem":"中国精神是兴国强国之魂，其现实意义不包括","chapter":"第三章 中国精神","opts":["凝聚中国力量的精神纽带","激发创新创造的精神动力","提供经济快速发展的物质基础","推进复兴伟业的精神支柱"],"ans":0,"num":"2"},{"id":"q28","t":"single","label":"单选题","stem":"中华民族自古以来就崇尚精神，其表现不包括　　　。","chapter":"第三章 中国精神","opts":["对物质生活与精神生活相互关系的独到理解","对理想的不懈追求","对品格养成的重视","对物质财富积累的无限追求"],"ans":0,"num":"3"},{"id":"q29","t":"single","label":"单选题","stem":"弘扬中国精神，能够凝聚全国各族人民的力量共同奋斗。这体现的是弘扬中国精神的　　　。","chapter":"第三章 中国精神","opts":["精神纽带作用","精神动力作用","精神支柱作用","精神引领作用"],"ans":0,"num":"4"},{"id":"q30","t":"single","label":"单选题","stem":"伟大建党精神的深刻内涵包括　　　。","chapter":"第三章 中国精神","opts":["坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民","坚持真理、坚守理想，不忘初心、牢记使命，不怕牺牲、勇于斗争，对党忠诚、服务人民","坚持真理、坚守理想，践行初心、担当使命，艰苦奋斗、英勇斗争，对党忠诚、不负人民","坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、勇于斗争，为国为民、无私奉献"],"ans":0,"num":"5"},{"id":"q31","t":"single","label":"单选题","stem":"爱国主义的基本内涵中，“爱祖国的灿烂文化”强调的是　　　。","chapter":"第三章 中国精神","opts":["对祖国大好河山的热爱","对祖国优秀历史文化的认同和传承","对骨肉同胞的深厚感情","对国家主权的坚决维护"],"ans":0,"num":"1"},{"id":"q32","t":"single","label":"单选题","stem":"青年要增强改革创新的能力本领,下列说法不正确的是","chapter":"第三章 中国精神","opts":["努力学好知识，夯实创新基础","学会多角度思考，培养创新思维","只需要动脑想象，不用参加实践活动","积极参与活动，投身改革创新实践"],"ans":0,"num":"2"},{"id":"q33","t":"single","label":"单选题","stem":"新时代爱国主义最本质的要求是　　　。","chapter":"第三章 中国精神","opts":["坚持爱国爱党爱人民相统一","坚持爱国爱党爱社会主义相统一","坚持爱国爱党爱中华民族相统一","坚持爱国爱党爱中华文化相统一"],"ans":0,"num":"3"},{"id":"q34","t":"single","label":"单选题","stem":"“一国两制”是香港、澳门回归后保持长期繁荣稳定的　　　。","chapter":"第三章 中国精神","opts":["根本制度安排","最佳制度安排","唯一制度安排","重要制度安排"],"ans":0,"num":"4"},{"id":"q35","t":"single","label":"单选题","stem":"青年树立改革创新的自觉意识有具体要求，下列不属于这一要求的是","chapter":"第三章 中国精神","opts":["增强改革创新的责任感","树立大胆探索未知领域的信心","树立敢于突破陈规的意识","夯实创新基础"],"ans":3,"num":"5"},{"id":"q36","t":"single","label":"单选题","stem":"关于社会主义核心价值观，下列说法正确的是　　　。","chapter":"第四章 核心价值观","opts":["它是社会主义核心价值体系的内核","它与社会主义核心价值体系是完全不同的两套体系","它只是口号式的倡导，不具有现实指导意义","它仅适用于党员干部，与普通群众无关"],"ans":0,"num":"1"},{"id":"q37","t":"single","label":"单选题","stem":"社会主义核心价值观集中体现社会主义的本质属性，代表着　　　。","chapter":"第四章 核心价值观","opts":["全体人民共同的价值追求","少数精英群体的价值标准","西方国家的价值理念","传统社会的道德规范"],"ans":0,"num":"2"},{"id":"q38","t":"single","label":"单选题","stem":"( )是人类政治文明的重要成果，是现代社会的主要特征。","chapter":"第四章 核心价值观","opts":["法治","友善","爱国","公正"],"ans":0,"num":"3"},{"id":"q39","t":"single","label":"单选题","stem":"社会主义核心价值观涉及国家、社会、公民三个层面的价值要求。其中，属于国家层面价值目标的是　　　。","chapter":"第四章 核心价值观","opts":["自由、平等、公正、法治","爱国、敬业、诚信、友善","富强、民主、文明、和谐","创新、协调、绿色、开放"],"ans":0,"num":"4"},{"id":"q40","t":"single","label":"单选题","stem":"社会主义核心价值观倡导的“自由”是　　　。","chapter":"第四章 核心价值观","opts":["不受任何限制、为所欲为的绝对自由","受法律和规范制约、权利和义务对等的自由","西方抽象意义上的“自由”","只属于少数人的自由"],"ans":0,"num":"5"},{"id":"q41","t":"single","label":"单选题","stem":"( )是社会主义核心价值观的根本特性。","chapter":"第四章 核心价值观","opts":["公平性","法治性","社会性","人民性"],"ans":0,"num":"1"},{"id":"q42","t":"single","label":"单选题","stem":"社会主义核心价值观的深厚历史底蕴，根植于　　　。","chapter":"第四章 核心价值观","opts":["现代工业文明成果","西方自由主义思想","中华优秀传统文化","外来宗教文化"],"ans":0,"num":"2"},{"id":"q43","t":"single","label":"单选题","stem":"习近平总书记用“人生的扣子从一开始就要扣好”来比喻　　　。","chapter":"第四章 核心价值观","opts":["做事要讲究方式方法","日常生活要养成整洁的习惯","学习知识要从基础做起","青少年时期是价值观形成和确立的关键时期，要抓好这一时期的价值观养成"],"ans":0,"num":"3"},{"id":"q44","t":"single","label":"单选题","stem":"社会主义核心价值观彰显出独特而强大的价值观优势，其显著特征是　　　。","chapter":"第四章 核心价值观","opts":["先进性、人民性、真实性","抽象性、虚幻性、排他性","民族性、区域性、特殊性","暂时性、局部性、工具性"],"ans":0,"num":"4"},{"id":"q45","t":"single","label":"单选题","stem":"对于大学生而言，把社会主义核心价值观落细落小落实，就要切实做到“勤学、修德、明辨、笃实”，其中“笃实”主要指　　　。","chapter":"第四章 核心价值观","opts":["善于明辨是非，善于决断选择","下的苦功夫，求得真学问","加强道德修养，注重道德实践","扎扎实实干事，踏踏实实做人"],"ans":0,"num":"5"},{"id":"q46","t":"single","label":"单选题","stem":"道德的作用是指道德的认识、规范、调节、激励、导向、教育等功能的发挥和实现所产生的社会影响及实际效果。下列哪句话表达了道德的作用?( )","chapter":"第五章 道德","opts":["国无德不兴，人无德不立","法无禁止即可为，法无授权即禁止","长风破浪会有时，直挂云帆济沧海","凡事预则立，不预则废"],"ans":0,"num":"1"},{"id":"q47","t":"single","label":"单选题","stem":"为人民服务是社会主义道德区别和优越于其他社会形态道德的显著标志。下列关于为人民服务的说法，不正确的是( )。","chapter":"第五章 道德","opts":["为人民服务是社会主义道德观的所有体现","为人民服务是社会主义市场经济健康发展的要求","为人民服务是社会主义经济基础和人际关系的客观要求","为人民服务是先进性要求和广泛性要求的统一"],"ans":0,"num":"2"},{"id":"q48","t":"single","label":"单选题","stem":"集体主义道德要求是有层次的，其中对公民最基本的道德要求是　　　。","chapter":"第五章 道德","opts":["无私奉献、一心为公","先公后私、先人后己","顾全大局、遵纪守法、热爱祖国、诚实劳动","助人为乐、文明礼貌、爱岗敬业、奉献社会"],"ans":0,"num":"3"},{"id":"q49","t":"single","label":"单选题","stem":"道德的核心决定并体现着社会道德建设的根本性质和发展方向，道德的原则体现着社会道德的根本要求。下列关于我国社会主义道德的核心和原则的说法中，正确的是　　　。","chapter":"第五章 道德","opts":["以公平正义为核心，以团结互助为原则","以为人民服务为核心，以集体主义为原则","以诚实守信为核心，以知荣明耻为原则","以爱国主义为核心，以改革创新为原则"],"ans":1,"num":"4"},{"id":"q50","t":"single","label":"单选题","stem":"　　　是人类道德合乎规律发展的必然产物，是人类道德发展史上的一种崭新类型的道德，是对人类道德传统的批判与继承，并必然随着社会的进步和实践的发展而与时俱进。","chapter":"第五章 道德","opts":["社会主义和共产主义道德","资本主义道德","资产阶级道德","无产阶级道德"],"ans":0,"num":"5"},{"id":"q51","t":"single","label":"单选题","stem":"社会关系是道德赖以产生的客观条件。可以说，道德正是适应社会关系尤其是　　　调节的需要而产生的。","chapter":"第五章 道德","opts":["地缘关系","利益关系","血缘关系","阶级关系"],"ans":1,"num":"6"},{"id":"q52","t":"single","label":"单选题","stem":"道德是一种以指导人的行为为目的、以形成人的正确行为方式为内容的精神，在本质上是知行合一的。这主要强调的是　　　。","chapter":"第五章 道德","opts":["道德是一种实践精神","道德是人类社会生活发展到一定阶段的必然产物","道德是反映社会经济关系的特殊意识形态","道德是社会利益关系的特殊调节方式"],"ans":0,"num":"7"},{"id":"q53","t":"single","label":"单选题","stem":"道德属于上层建筑的范畴，是一种特殊的社会意识形态。作为人类社会特有的一种社会现象，道德是人类社会发展到一定阶段的必然产物。道德起源的首要前提是　　　。","chapter":"第五章 道德","opts":["劳动","意识","情感欲望","动物本能"],"ans":0,"num":"8"},{"id":"q54","t":"single","label":"单选题","stem":"古人说:\"穷且益坚，不坠青云志\"\"先天下之忧而忧，后天下之乐而乐\"。这些全都体现了　　　的中华传统美德。","chapter":"第五章 道德","opts":["注重人伦关系，重视道德义务","推崇仁爱原则，注重以和为贵","追求精神境界，向往理想人格","强调道德修养，注重道德践履"],"ans":0,"num":"1"},{"id":"q55","t":"single","label":"单选题","stem":"关于新时代发扬光大中国革命道德，下列说法不准确的是　　　。","chapter":"第五章 道德","opts":["有利于培育和践行社会主义核心价值观","有利于促进资本主义的灭亡","有利于引导人们树立正确的道德观","有利于培育良好的社会道德风尚"],"ans":0,"num":"2"},{"id":"q56","t":"single","label":"单选题","stem":"孟子提出\"父子有亲，君臣有义，夫妇有别，长幼有序，朋友有信。\",说明中华传统美德非常重视　　　。","chapter":"第五章 道德","opts":["尊卑观念","等级观念","人伦价值","整体利益"],"ans":0,"num":"3"},{"id":"q57","t":"single","label":"单选题","stem":"北宋名臣范仲淹每晚睡觉前进行“自计”，算算一天所做的事情与自己的俸禄是否相称;明朝尚书杨鼎以“十思”为座右铭，常常检视自己的德行。这里强调的道德修养的方法是　　　。","chapter":"第五章 道德","opts":["省察克治","知行合一","学思并重","积善成德"],"ans":0,"num":"4"},{"id":"q58","t":"single","label":"单选题","stem":"习近平总书记指出:“家庭是社会的基本细胞，是人生的第一所学校。不论时代发生多大变化，不论生活格局发生多大变化，我们都要重视家庭建设，注重家庭、注重家教、注重家风。”以下最贴合家庭美德的选项是　　　。","chapter":"第五章 道德","opts":["积善之家，必有余庆","博施济众","君子成人之美","采菊东篱下，悠然见南山"],"ans":0,"num":"5"},{"id":"q59","t":"single","label":"单选题","stem":"关于大学生投身志愿服务活动，以下说法错误的是　　　。","chapter":"第五章 道德","opts":["不需要考虑自身的能力、特长","在志愿服务中长知识、强本领、增才干","为最需要关爱的群体送温暖、献爱心","在最需要的地方提供优质高效的服务"],"ans":0,"num":"1"},{"id":"q60","t":"single","label":"单选题","stem":"无论对方处在顺境还是逆境，是富裕还是贫穷，是健康还是伤病，爱一个人就是始终不离不弃，不是单纯的\"我的心中只有你\"的反复吟唱，爱情是风雨中共同撑起的一把伞，是暮色里急切盼归的一种情，是寒夜灯影下的一杯茶……这句话体现了恋爱道德要求中的　　　。","chapter":"第五章 道德","opts":["自觉承担责任","文明相亲相爱","尊重人格平等","为爱付出一切"],"ans":0,"num":"2"},{"id":"q61","t":"single","label":"单选题","stem":"从业人员在职业活动中，对待顾客热情，尽心尽力为顾客办事。这是职业道德中　　　。","chapter":"第五章 道德","opts":["办事公道的要求","服务群众的要求","爱岗敬业的要求","诚实守信的要求"],"ans":0,"num":"3"},{"id":"q62","t":"single","label":"单选题","stem":"乘车、登机、坐船时主动购票，自觉排队;出行时自觉遵守交通规则，不闯红灯;在图书馆、影剧院不抽烟，不喧哗吵闹。这是人们在社会生活中应当遵循的　　　。","chapter":"第五章 道德","opts":["社会公德","环境道德","职业道德","家庭美德"],"ans":0,"num":"4"},{"id":"q63","t":"single","label":"单选题","stem":"对于大学生来说，正确的恋爱观是　　　。","chapter":"第五章 道德","opts":["恋爱双方要承担起对未来的责任","大学期间不恋爱，等于没有意义","不在乎天长地久，只在乎曾经拥有","学习诚可贵，爱情价更高"],"ans":0,"num":"5"},{"id":"q64","t":"single","label":"单选题","stem":"法律是由国家创制和实施的行为规范，是上层建筑的重要组成部分。法律的本质、内容和发展方向受多重因素制约，其中具有决定性的根本因素是　　　。","chapter":"第六章 法治","opts":["法律意识","国家强制力","统治阶级意志","物质资料生产方式"],"ans":0,"num":"1"},{"id":"q65","t":"single","label":"单选题","stem":"我国形成了以　　　为核心的中国特色社会主义法律体系。","chapter":"第六章 法治","opts":["宪法","民法","刑法","行政法"],"ans":0,"num":"2"},{"id":"q66","t":"single","label":"单选题","stem":"社会主义法律是以　　　为经济基础的新型法律。","chapter":"第六章 法治","opts":["私有制","私人制","公有制","公共制"],"ans":0,"num":"3"},{"id":"q67","t":"single","label":"单选题","stem":"经济发展、政治清明、文化昌盛、社会公正、 生态良好，都离不开　　　的引领、规范和保障。","chapter":"第六章 法治","opts":["社会主义法律","社会主义道德","社会主义伦理","社会主义管理"],"ans":0,"num":"4"},{"id":"q68","t":"single","label":"单选题","stem":"法律的运行是一个从创制、实施到实现的过程。这个过程主要包括法律制定、法律执行、法律适用、法律遵守等环节。其中，国家司法机关及其公职人员依照法定职权和程序适用法律处理案件的专门活动称为　　　。","chapter":"第六章 法治","opts":["法律制定","法律执行","法律适用","法律遵守"],"ans":2,"num":"5"},{"id":"q69","t":"single","label":"单选题","stem":"中国特色社会主义法律体系中，居于核心地位的是( )。","chapter":"第六章 法治","opts":["民法","行政法规","宪法","军事法规"],"ans":0,"num":"1"},{"id":"q70","t":"single","label":"单选题","stem":"社会主义法律是新型的法律制度，有着与以往剥削阶级类型法律制度不同的经济基础与阶级本质。下列关于我国社会主义法律本质特征的表述正确的是　　　。","chapter":"第六章 法治","opts":["体现党的主张和人民意志的统一","具有鲜明的阶级性而非广泛的人民性","具有广泛的人民性而非鲜明的阶级性","符合全人类的利益"],"ans":0,"num":"2"},{"id":"q71","t":"single","label":"单选题","stem":"坚持依法治国首先要坚持　　　。","chapter":"第六章 法治","opts":["依宪治国","依宪执政","依法执政","依法治理"],"ans":0,"num":"3"},{"id":"q72","t":"single","label":"单选题","stem":"宪法的力量不仅因其地位崇高，更源于其有效的监督。完善宪法监督的重要举措之一就是健全宪法解释机制。在我国，行使宪法解释权的国家机关是　　　。","chapter":"第六章 法治","opts":["国务院","最高人民法院","最高人民检察院","全国人大常委会"],"ans":3,"num":"4"},{"id":"q73","t":"single","label":"单选题","stem":"“没有无义务的权利，也没有无权利的义务。”马克思的这句话说明了( )。","chapter":"第六章 法治","opts":["法律权利与法律义务是平等的、互补的","法律权利与法律义务不可分割，相互依存","法律权利与法律义务二者是矛盾的","法律权利与法律义务二者是对立的"],"ans":0,"num":"1"},{"id":"q74","t":"single","label":"单选题","stem":"　　　，是提升法治素养的前提。","chapter":"第六章 法治","opts":["养成规则意识","学习和掌握基本的法律知识","锻炼法治思维","参与法律实践"],"ans":0,"num":"2"},{"id":"q75","t":"single","label":"单选题","stem":"以法治价值和法治精神为导向，运用法律原则、法律规则、法律方法思考和处理问题的思维模式，称为　　　。","chapter":"第六章 法治","opts":["依法行政","依法治国","法治思维","法律修养"],"ans":0,"num":"3"},{"id":"q76","t":"judge","label":"判断题","stem":"大学阶段，是人生发展的重要时期，是世界观、人生观、价值观形成的关键时期。","chapter":"绪论","ans":1,"num":"1"},{"id":"q77","t":"judge","label":"判断题","stem":"大学生应把毕业作为首要任务，树立梦想从学习开始、事业靠本领成就的观念。","chapter":"绪论","ans":0,"num":"2"},{"id":"q78","t":"judge","label":"判断题","stem":"“思想道德与法治”是一门融思想性、政治性、科学性、理论性、实践性于一体的思想政治理论课。","chapter":"绪论","ans":1,"num":"3"},{"id":"q79","t":"judge","label":"判断题","stem":"步入人生新阶段，放飞人生新梦想，需要对我们所处的新征程有深入了解和真切感悟。","chapter":"绪论","ans":0,"num":"4"},{"id":"q80","t":"judge","label":"判断题","stem":"人对自身的认识，既是一个古老的问题，又是一个常新的问题。对人的认识，核心在于认识人的意识。","chapter":"第一章 人生观","ans":0,"num":"1"},{"id":"q81","t":"judge","label":"判断题","stem":"人生观的主要内容包括对人生目的、人生态度和人生价值等问题的根本看法。","chapter":"第一章 人生观","ans":1,"num":"2"},{"id":"q82","t":"judge","label":"判断题","stem":"价值观决定人生观，有什么样的价值观，就会有什么样的人生观。","chapter":"第一章 人生观","ans":0,"num":"1"},{"id":"q83","t":"judge","label":"判断题","stem":"英雄人物是社会历史的主体，是社会物质财富和精神财富的创造者，是社会变革的决定力量。","chapter":"第一章 人生观","ans":0,"num":"2"},{"id":"q84","t":"judge","label":"判断题","stem":"每个人所处的环境不同，个体的生理状况、先天禀赋、努力程度各有差异，现实生活中从事职业不同、能力大小不同，对社会贡献的绝对量自然也不同。","chapter":"第一章 人生观","ans":1,"num":"1"},{"id":"q85","t":"judge","label":"判断题","stem":"马克思主义站在人民的立场探求人类自由解放的道路，坚持一切以人民为中心的价值追求，以实现最广大人民群众的根本利益为价值导向。","chapter":"第一章 人生观","ans":1,"num":"2"},{"id":"q86","t":"judge","label":"判断题","stem":"理想具有时代性、超越性和实践性。","chapter":"第二章 理想信念","ans":1,"num":"1"},{"id":"q87","t":"judge","label":"判断题","stem":"理想与现实是不同的，他们只有对立性。","chapter":"第二章 理想信念","ans":0,"num":"2"},{"id":"q88","t":"judge","label":"判断题","stem":"信念是信仰最集中、最高的表现形式。","chapter":"第二章 理想信念","ans":0,"num":"1"},{"id":"q89","t":"judge","label":"判断题","stem":"中国特色社会主义是科学社会主义，而不是其他什么主义。","chapter":"第二章 理想信念","ans":1,"num":"2"},{"id":"q90","t":"judge","label":"判断题","stem":"马克思主义是封闭而非开放的理论。","chapter":"第二章 理想信念","ans":0,"num":"3"},{"id":"q91","t":"judge","label":"判断题","stem":"孙中山曾激励广大青年，要立志做大事，不要立志做大官。这就是希望青年以国家民族的命运为己任。","chapter":"第二章 理想信念","ans":1,"num":"4"},{"id":"q92","t":"judge","label":"判断题","stem":"雷锋精神的核心是全心全意为人民服务，体现了中国共产党人无私奉献的高尚品质，它是中国共产党人精神谱系的重要组成部分。","chapter":"第三章 中国精神","ans":1,"num":"1"},{"id":"q93","t":"judge","label":"判断题","stem":"中国精神仅体现在历史英雄人物的事迹中，与普通民众的日常生活无关。","chapter":"第三章 中国精神","ans":0,"num":"2"},{"id":"q94","t":"judge","label":"判断题","stem":"伟大建党精神是中国共产党的精神之源。","chapter":"第三章 中国精神","ans":1,"num":"3"},{"id":"q95","t":"judge","label":"判断题","stem":"中国精神的丰富内涵包括伟大创造精神、伟大奋斗精神、伟大团结精神和伟大牺牲精神。","chapter":"第三章 中国精神","ans":0,"num":"4"},{"id":"q96","t":"judge","label":"判断题","stem":"经济全球化等于政治全球化，更意味着政治一体化。","chapter":"第三章 中国精神","ans":0,"num":"1"},{"id":"q97","t":"judge","label":"判断题","stem":"作为一种政治原则，爱国主义主要靠社会舆论和内心信念来维持，与国家的法律规范无关。","chapter":"第三章 中国精神","ans":0,"num":"2"},{"id":"q98","t":"judge","label":"判断题","stem":"坚持一个中国原则和“九二共识”，这是两岸关系的政治基础。","chapter":"第三章 中国精神","ans":1,"num":"3"},{"id":"q99","t":"judge","label":"判断题","stem":"确立总体国家安全观，只需要重视外部安全和国土安全，无需关注内部安全和国民安全。","chapter":"第三章 中国精神","ans":0,"num":"4"},{"id":"q100","t":"judge","label":"判断题","stem":"抽象的、超历史的、一成不变的价值观是存在的。","chapter":"第四章 核心价值观","ans":0,"num":"1"},{"id":"q101","t":"judge","label":"判断题","stem":"一个民族、一个国家的核心价值观与这个民族、这个国家的历史文化没有关系。","chapter":"第四章 核心价值观","ans":0,"num":"2"},{"id":"q102","t":"judge","label":"判断题","stem":"社会主义核心价值观集中体现社会主义的本质属性，代表全体人民共同的价值追求。","chapter":"第四章 核心价值观","ans":1,"num":"3"},{"id":"q103","t":"judge","label":"判断题","stem":"爱国、敬业、诚信、友善，反映了人们对美好社会的期望和憧憬，是衡量现代社会是否高度发展、充满活力、和谐有序的重要标志。","chapter":"第四章 核心价值观","ans":0,"num":"4"},{"id":"q104","t":"judge","label":"判断题","stem":"平等是人类政治文明的重要成果，是现代社会的主要特征。","chapter":"第四章 核心价值观","ans":0,"num":"5"},{"id":"q105","t":"judge","label":"判断题","stem":"社会主义核心价值观具有超越以往一切社会核心价值观的先进性。","chapter":"第四章 核心价值观","ans":1,"num":"1"},{"id":"q106","t":"judge","label":"判断题","stem":"真实性是社会主义核心价值观的根本属性","chapter":"第四章 核心价值观","ans":0,"num":"2"},{"id":"q107","t":"judge","label":"判断题","stem":"“普世价值”是一种极具迷惑性、欺骗性并且带有鲜明政治倾向的价值观。","chapter":"第四章 核心价值观","ans":1,"num":"3"},{"id":"q108","t":"judge","label":"判断题","stem":"西方国家的\"普世价值\"具有人类道德评价、审美评价的普遍性或共性，可以作为全人类共同的价值观。","chapter":"第四章 核心价值观","ans":0,"num":"4"},{"id":"q109","t":"judge","label":"判断题","stem":"青年的价值取向，关系着自身的健康成长成才，决定着未来整个社会的价值取向。","chapter":"第四章 核心价值观","ans":1,"num":"5"},{"id":"q110","t":"judge","label":"判断题","stem":"不同于法律，道德只有认识功能，没有规范功能。","chapter":"第五章 道德","ans":0,"num":"1"},{"id":"q111","t":"judge","label":"判断题","stem":"道德是社会利益关系的特殊调节方式。作为一种调整人与人、人与社会、人与自然以及人与自身之间关系的特殊的行为规范，是一种强制性的规范。","chapter":"第五章 道德","ans":0,"num":"2"},{"id":"q112","t":"judge","label":"判断题","stem":"作为社会意识的道德一经产生，便有相对独立性。这种相对独立性既表现为道德的历史继承性，也表现为道德对社会发展具有能动的反作用。","chapter":"第五章 道德","ans":1,"num":"3"},{"id":"q113","t":"judge","label":"判断题","stem":"传统道德中的义利之辨、理欲之辨，其核心和本质是公私之辨。","chapter":"第五章 道德","ans":1,"num":"1"},{"id":"q114","t":"judge","label":"判断题","stem":"中国革命道德是与战争时期相适应的，在和平时期没有必要继承中国革命道德。","chapter":"第五章 道德","ans":0,"num":"2"},{"id":"q115","t":"judge","label":"判断题","stem":"作为社会意识的道德一经产生，便有相对独立性。这种相对独立性既表现为道德的历史继承性，也表现为道德对社会发展具有能动的反作用。","chapter":"第五章 道德","ans":1,"num":"3"},{"id":"q116","t":"judge","label":"判断题","stem":"个人品德、职业道德和家庭美德建设，最终都要落实到社会公德的养成上。","chapter":"第五章 道德","ans":0,"num":"1"},{"id":"q117","t":"judge","label":"判断题","stem":"在社会主义社会，每个劳动者和建设者都在为社会、为他人同时也是为自己而劳动和工作。各行各业的劳动者和建设者，只是社会分工不同，没有高低贵贱之分。","chapter":"第五章 道德","ans":1,"num":"2"},{"id":"q118","t":"judge","label":"判断题","stem":"公共生活具有封闭性和隐蔽性。","chapter":"第五章 道德","ans":0,"num":"3"},{"id":"q119","t":"judge","label":"判断题","stem":"公共生活领域越扩大，对公共秩序的要求就越高。有序的公共生活是社会生产活动的重要基础，是提高社会成员生活质量的基本保障，更是社会文明的重要标志。","chapter":"第五章 道德","ans":1,"num":"4"},{"id":"q120","t":"judge","label":"判断题","stem":"法律所体现的是统治阶级意志，是统治阶级意志的全部。","chapter":"第六章 法治","ans":0,"num":"1"},{"id":"q121","t":"judge","label":"判断题","stem":"法律是永恒存在的。","chapter":"第六章 法治","ans":0,"num":"2"},{"id":"q122","t":"judge","label":"判断题","stem":"法律随着私有制、阶级和国家的产生而产生，也将随着私有制、阶级和国家的消亡而消亡。","chapter":"第六章 法治","ans":1,"num":"3"},{"id":"q123","t":"judge","label":"判断题","stem":"除人民法院、人民检察院外，其他任何国家机关、社会组织和个人，都可以行使国家司法权。","chapter":"第六章 法治","ans":0,"num":"1"},{"id":"q124","t":"judge","label":"判断题","stem":"维护宪法权威，就是维护党和人民共同意志的权威。","chapter":"第六章 法治","ans":1,"num":"2"},{"id":"q125","t":"judge","label":"判断题","stem":"宪法在中国特色社会主义法律体系中居于核心地位。","chapter":"第六章 法治","ans":1,"num":"3"},{"id":"q126","t":"judge","label":"判断题","stem":"法律义务是固定的，不会发生变化。","chapter":"第六章 法治","ans":0,"num":"1"},{"id":"q127","t":"judge","label":"判断题","stem":"法律权利和法律义务不是对立统一的。","chapter":"第六章 法治","ans":0,"num":"2"},{"id":"q128","t":"judge","label":"判断题","stem":"言论自由不是绝对的，公民在行使言论自由权时必须遵守我国宪法法律的有关规定。","chapter":"第六章 法治","ans":1,"num":"3"}]};
+
+</script>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+﻿/* ==========================================================================
+   思修刷题 · app.js
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var QB = window.QB || { questions: [] };
+  var Q = QB.questions || [];
+  var BY = {};
+  for (var qi = 0; qi < Q.length; qi++) BY[Q[qi].id] = Q[qi];
+
+  /* ---------------------------------------------------------------- storage */
+  var KEY = 'pyquiz.v1';
+
+  // 有些“文件预览”类打开方式会禁用 localStorage，那样进度存不住，要提示用户
+  var STORAGE_OK = (function () {
+    try {
+      localStorage.setItem('__pyquiz_probe__', '1');
+      localStorage.removeItem('__pyquiz_probe__');
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  var db = {
+    v: 1,
+    prog: {},          // qid -> {st:1 right|2 wrong, ok, bad, t}
+    fav: {},           // qid -> ts
+    set: { font: 1, auto: false, theme: 'auto' },
+    days: {},          // 'YYYY-MM-DD' -> answered count
+    sess: null         // running session
+  };
+
+  function loadDB() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || d.v !== 1) return;
+      db.prog = d.prog || {};
+      db.fav = d.fav || {};
+      db.days = d.days || {};
+      if (d.set) {
+        db.set.font = typeof d.set.font === 'number' ? d.set.font : 1;
+        db.set.auto = !!d.set.auto;
+        db.set.theme = d.set.theme || 'auto';
+      }
+      db.sess = d.sess || null;
+      if (db.sess && db.sess.ids) {
+        db.sess.ids = db.sess.ids.filter(function (id) { return !!BY[id]; });
+        if (!db.sess.ids.length) db.sess = null;
+        else if (db.sess.i >= db.sess.ids.length) db.sess.i = db.sess.ids.length - 1;
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  var saveTimer = null;
+  var pendingSave = false;      // 有没有还没落盘的改动
+  function save(now) {
+    if (now) {
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+      pendingSave = false;
+      clearTimeout(saveTimer);
+      return;
+    }
+    pendingSave = true;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { save(true); }, 220);
+  }
+
+  loadDB();
+
+  /* ---------------------------------------------------------------- helpers */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function dayShift(s, delta) {
+    var p = s.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    d.setDate(d.getDate() + delta);
+    return todayStr(d);
+  }
+  function fmtTime(ms) {
+    var s = Math.round(ms / 1000);
+    if (s < 60) return s + ' 秒';
+    var m = Math.floor(s / 60);
+    return m + ' 分 ' + (s % 60) + ' 秒';
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+
+  /* ---------------------------------------------------------------- store ops */
+  function rec(qid) { return db.prog[qid]; }
+  function isFav(qid) { return !!db.fav[qid]; }
+  function toggleFav(qid) {
+    if (db.fav[qid]) { delete db.fav[qid]; toast('已取消收藏'); }
+    else { db.fav[qid] = Date.now(); toast('已收藏，可在首页收藏夹里复习'); }
+    save(true);
+  }
+
+  function mark(qid, right) {
+    var r = db.prog[qid] || (db.prog[qid] = { st: 0, ok: 0, bad: 0, t: 0 });
+    if (right) { r.ok++; r.st = 1; } else { r.bad++; r.st = 2; }
+    r.t = Date.now();
+    var d = todayStr();
+    db.days[d] = (db.days[d] || 0) + 1;
+    save(true);
+  }
+
+  function streak() {
+    var n = 0;
+    var d = todayStr();
+    if (!db.days[d]) d = dayShift(d, -1);
+    while (db.days[d]) { n++; d = dayShift(d, -1); }
+    return n;
+  }
+
+  function counts() {
+    var c = { total: Q.length, done: 0, ok: 0, bad: 0, fav: 0, wrong: 0 };
+    for (var i = 0; i < Q.length; i++) {
+      var r = db.prog[Q[i].id];
+      if (r && r.st) { c.done++; c.ok += r.ok; c.bad += r.bad; }
+      if (r && r.st === 2) c.wrong++;
+      if (db.fav[Q[i].id]) c.fav++;
+    }
+    c.acc = c.ok + c.bad ? Math.round(c.ok * 100 / (c.ok + c.bad)) : 0;
+    return c;
+  }
+
+  function groups() {
+    var types = {}, chapters = {}, order = [], corder = [];
+    for (var i = 0; i < Q.length; i++) {
+      var q = Q[i], t = q.label, ch = q.chapter;
+      if (!types[t]) { types[t] = { name: t, total: 0, done: 0, ids: [] }; order.push(t); }
+      if (!chapters[ch]) { chapters[ch] = { name: ch, total: 0, done: 0 }; corder.push(ch); }
+      types[t].total++; chapters[ch].total++;
+      var r = db.prog[q.id];
+      if (r && r.st) { types[t].done++; chapters[ch].done++; }
+    }
+    corder.sort(function (a, b) { return chapters[b].total - chapters[a].total; });
+    var typeOrder = ['单选题', '判断题', '填空题', '程序填空', '程序改错', '读程序题', '编程题'];
+    order.sort(function (a, b) { return typeOrder.indexOf(a) - typeOrder.indexOf(b); });
+    return { types: types, order: order, chapters: chapters, corder: corder };
+  }
+
+  /* ---------------------------------------------------------------- code render */
+  var KW = 'False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield';
+  var BI = 'print|input|len|range|int|str|float|list|dict|set|tuple|sum|max|min|abs|sorted|enumerate|zip|open|type|isinstance|round|pow|format|eval|map|filter|reversed|any|all|chr|ord|bin|hex|oct|divmod|id|repr|dir|help|hash';
+  var TOKEN = new RegExp('(' + '"""[\\s\\S]*?"""|\'\'\'[\\s\\S]*?\'\'\'|"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|#[^\\n]*' + '|\\b\\d+\\.?\\d*\\b' + '|\\b(?:' + KW + ')\\b' + '|\\b(?:' + BI + ')\\b' + ')', 'g');
+
+  function hlText(s) {
+    var out = '', last = 0, m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      var v = m[0], cls;
+      if (/^#/.test(v)) cls = 'cm';
+      else if (/^["']/.test(v)) cls = 'st';
+      else if (/^\d/.test(v)) cls = 'nm';
+      else if (new RegExp('^(?:' + BI + ')$').test(v)) cls = 'bi';
+      else cls = 'kw';
+      out += '<span class="' + cls + '">' + esc(v) + '</span>';
+      last = m.index + v.length;
+    }
+    out += esc(s.slice(last));
+    return out;
+  }
+
+  function hlLine(s) {
+    var html = hlText(s);
+    html = html.replace(/_{3,}/g, function (m) { return '<span class="ul">' + m + '</span>'; });
+    // 政治题库里的填空是连续的全角空格，换成醒目的下划线
+    html = html.replace(/\u3000{2,}/g, function (m) {
+      var n = m.length;
+      return '<span class="ul">' + new Array(n + 1).join('＿') + '</span>';
+    });
+    return html;
+  }
+
+  function renderCode(code, opts) {
+    opts = opts || {};
+    var lines = String(code || '').split('\n');
+    var fills = 0, errors = 0, out = [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (/^\s*#{4,}\s*FILL\s*#{4,}\s*$/.test(l)) {
+        fills++;
+        out.push('<span class="mk">◤ 填空 ' + fills + ' ◢</span>');
+      } else if (/^\s*#{4,}\s*ERROR\s*#{4,}\s*$/.test(l)) {
+        errors++;
+        out.push('<span class="mk">◤ 错误 ' + errors + ' ◢</span>');
+      } else if (!l.trim() && i === lines.length - 1) {
+        /* trailing newline */
+      } else {
+        out.push(hlLine(l));
+      }
+    }
+    return '<div class="code-block"><pre>' + out.join('\n') + '</pre></div>';
+  }
+
+  var CODE_START = /^\s*(import|from|def|class|for|while|if|elif|else|try|except|with|return|print\s*\(|#|>>>|[A-Za-z_]\w*\s*=[^=])/;
+  function isCodeLine(s) {
+    var t = s.replace(/\t/g, '    ');
+    if (!t.trim()) return false;
+    if (/^#{4,}/.test(t.trim())) return true;
+    if (/^ {2,}\S/.test(t.trim()) && /[=():\[\]]/.test(t)) return true;
+    var hasCJK = /[\u4e00-\u9fff]/.test(t);
+    if (hasCJK) {
+      return /^\s*(print|for|while|if|elif|def|import|from|try|except)\b.*[()=:]/i.test(t) ||
+        /^\s*[A-Za-z_]\w*\s*=[^=]/.test(t);
+    }
+    return /[=()\[\]]/.test(t) || CODE_START.test(t);
+  }
+
+  function renderStem(q) {
+    var text = String(q.stem || '');
+    var lines = text.split('\n');
+    var out = [], buf = [];
+    function flushCode() {
+      if (!buf.length) return;
+      if (buf.length >= 2) {
+        out.push(renderCode(buf.join('\n')));
+      } else {
+        out.push('<div class="ln-code">' + hlLine(buf[0]) + '</div>');
+      }
+      buf = [];
+    }
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (isCodeLine(l)) { buf.push(l); continue; }
+      flushCode();
+      if (!l.trim()) { out.push(''); continue; }
+      out.push('<span class="txt">' + hlLine(l) + '</span>');
+    }
+    flushCode();
+    return out.join('\n');
+  }
+
+  /* ---------------------------------------------------------------- router */
+  var VIEW = null;
+  var LAST_PATH = null;
+  function go(hash) {
+    if (location.hash === hash) { render(); }
+    else location.hash = hash;
+  }
+  window.addEventListener('hashchange', render);
+
+  function parseHash() {
+    var h = location.hash.replace(/^#/, '') || '/';
+    var qi = h.indexOf('?');
+    var path = qi >= 0 ? h.slice(0, qi) : h;
+    var qs = {};
+    if (qi >= 0) {
+      h.slice(qi + 1).split('&').forEach(function (kv) {
+        if (!kv) return;
+        var p = kv.split('=');
+        qs[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || '');
+      });
+    }
+    return { path: path, q: qs };
+  }
+
+  function render() {
+    var r = parseHash();
+    var app = $('#app');
+    var changed = LAST_PATH !== r.path;
+    LAST_PATH = r.path;
+    // hide feedback sheet on navigation
+    var fb = $('#feedback');
+    fb.classList.remove('show');
+    fb.innerHTML = '';
+    if (changed) window.scrollTo(0, 0);
+
+    switch (r.path) {
+      case '/': app.innerHTML = viewHome(); VIEW = 'home'; break;
+      case '/quiz': app.innerHTML = viewQuiz(); VIEW = 'quiz'; break;
+      case '/result': app.innerHTML = viewResult(); VIEW = 'result'; break;
+      case '/wrong': app.innerHTML = viewWrong(); VIEW = 'wrong'; break;
+      case '/stats': app.innerHTML = viewStats(); VIEW = 'stats'; break;
+      case '/settings': app.innerHTML = viewSettings(); VIEW = 'settings'; break;
+      case '/search': app.innerHTML = viewSearch(); VIEW = 'search'; break;
+      case '/qr': app.innerHTML = viewQR(); VIEW = 'qr'; break;
+      default: app.innerHTML = viewHome(); VIEW = 'home';
+    }
+    applyPrefs();
+    if (VIEW === 'quiz') afterQuizRender();
+    if (VIEW === 'search') afterSearchRender();
+    afterRenderCommon();
+  }
+
+  function applyPrefs() {
+    if (db.set.theme === 'auto') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', db.set.theme);
+    document.documentElement.style.setProperty('--font-scale', [0.94, 1, 1.09][db.set.font] || 1);
+  }
+
+  /* ---------------------------------------------------------------- top bar */
+  function topbar(title, sub, opts) {
+    opts = opts || {};
+    var left = opts.back
+      ? '<button class="icon-btn" data-act="back" aria-label="返回"><svg><use href="#i-back"/></svg></button>'
+      : '';
+    var right = opts.right || '';
+    return '<header class="topbar">' + left +
+      '<div><h1>' + esc(title) + '</h1>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>' +
+      '<div class="grow"></div>' + right + '</header>';
+  }
+
+  function nav(active) {
+    var items = [
+      ['/', 'i-home', '首页'],
+      ['/wrong', 'i-wrong', '错题'],
+      ['/stats', 'i-chart', '统计'],
+      ['/settings', 'i-gear', '设置']
+    ];
+    return '<nav class="nav"><div class="inner">' + items.map(function (it) {
+      return '<a href="#' + it[0] + '" class="' + (active === it[0] ? 'on' : '') + '">' +
+        '<svg><use href="#' + it[1] + '"/></svg><span>' + it[2] + '</span></a>';
+    }).join('') + '</div></nav>';
+  }
+
+  /* ---------------------------------------------------------------- home */
+  function viewHome() {
+    var c = counts();
+    var g = groups();
+    var pct = c.total ? Math.round(c.done * 100 / c.total) : 0;
+    var lastSess = db.sess;
+
+    var html = topbar('思修刷题', '思想道德与法治 · 共 ' + c.total + ' 题', {
+      right: '<button class="icon-btn" data-act="search" aria-label="搜索"><svg><use href="#i-search"/></svg></button>'
+    });
+
+    html += '<div class="page with-nav">';
+
+    if (!STORAGE_OK) {
+      html += '<div class="warn-card">' +
+        '<b>当前打开方式不能保存进度</b>' +
+        '<span>这多半是“文件预览”而不是真正的浏览器。请改用浏览器打开，或直接访问网页链接，否则关掉页面记录就没了。</span>' +
+        '</div>';
+    }
+
+    // hero
+    html += '<div class="hero">' +
+      '<div class="kicker">' + (c.done ? '复习进度' : '开始你的第一轮复习') + '</div>' +
+      '<div class="big">' + c.done + '<small>/ ' + c.total + ' 题</small></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="row"><div>正确率 <b>' + c.acc + '%</b></div><div>错题 <b>' + c.wrong + '</b></div><div>连续 <b>' + streak() + '</b> 天</div></div>' +
+      '</div>';
+
+    // quick actions
+    var contLabel = lastSess ? '继续上次' : '顺序刷题';
+    var contSub = lastSess ? ('还剩 ' + (lastSess.ids.length - lastSess.i) + ' 题') : '从第一题开始';
+    html += '<div class="quick">' +
+      '<button class="q1" data-act="' + (lastSess ? 'resume' : 'start') + '"><span class="qi"><svg><use href="#i-play"/></svg></span><span class="qb"><span class="qt">' + contLabel + '</span><span class="qs">' + contSub + '</span></span></button>' +
+      '<button class="q2" data-act="random"><span class="qi"><svg><use href="#i-dice"/></svg></span><span class="qb"><span class="qt">随机 20 题</span><span class="qs">打乱顺序</span></span></button>' +
+      '<button class="q3" data-act="wrong"><span class="qi"><svg><use href="#i-wrong"/></svg></span><span class="qb"><span class="qt">错题本</span><span class="qs">' + c.wrong + ' 道待消灭</span></span></button>' +
+      '<button class="q4" data-act="fav"><span class="qi"><svg><use href="#i-star"/></svg></span><span class="qb"><span class="qt">收藏夹</span><span class="qs">' + c.fav + ' 道标记</span></span></button>' +
+      '</div>';
+
+    // types
+    var TICON = { '单选题': '单', '判断题': '判', '填空题': '填', '程序填空': '空', '程序改错': '改', '读程序题': '读', '编程题': '码' };
+    html += '<div class="sec-head"><h2>按题型</h2><span>点一个开始刷</span></div><div class="list">';
+    ['单选题', '判断题', '填空题', '程序填空', '程序改错', '读程序题', '编程题'].forEach(function (t) {
+      var o = g.types[t];
+      if (!o) return;
+      var p = Math.round(o.done * 100 / o.total);
+      html += '<button class="row-card" data-act="type" data-v="' + esc(t) + '">' +
+        '<span class="ic">' + (TICON[t] || esc(t.slice(0, 1))) + '</span>' +
+        '<span class="body"><span class="name">' + esc(t) + '</span>' +
+        '<span class="meta">' + o.done + ' / ' + o.total + ' 已做 · ' + p + '%</span>' +
+        '<span class="prog"><i style="width:' + p + '%"></i></span></span>' +
+        '<span class="chev"><svg><use href="#i-chev"/></svg></span></button>';
+    });
+    html += '</div>';
+
+    // chapters
+    html += '<div class="sec-head"><h2>按章节</h2><span>' + g.corder.length + ' 个章节</span></div><div class="chip-grid">';
+    g.corder.forEach(function (ch) {
+      var o = g.chapters[ch];
+      var p = Math.round(o.done * 100 / o.total);
+      html += '<button class="chip-card" data-act="chapter" data-v="' + esc(ch) + '">' +
+        '<span class="t">' + esc(ch) + '</span><span class="n">' + o.total + ' 题 · 已做 ' + o.done + '</span>' +
+        '<span class="mini"><i style="width:' + p + '%"></i></span></button>';
+    });
+    html += '</div>';
+
+    html += '</div>' + nav('/');
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- session */
+  function buildPool(filter) {
+    filter = filter || {};
+    var ids = [];
+    for (var i = 0; i < Q.length; i++) {
+      var q = Q[i];
+      if (filter.type && q.label !== filter.type) continue;
+      if (filter.chapter && q.chapter !== filter.chapter) continue;
+      if (filter.onlyNew && db.prog[q.id] && db.prog[q.id].st) continue;
+      if (filter.wrongOnly && !(db.prog[q.id] && db.prog[q.id].st === 2)) continue;
+      if (filter.favOnly && !db.fav[q.id]) continue;
+      ids.push(q.id);
+    }
+    if (filter.shuffle) shuffle(ids);
+    if (filter.limit) ids = ids.slice(0, filter.limit);
+    return ids;
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startQuiz(opts) {
+    var ids = opts.ids || buildPool(opts);
+    if (!ids.length) {
+      toast(opts.emptyMsg || '这里暂时没有题');
+      return;
+    }
+    db.sess = {
+      ids: ids,
+      i: 0,
+      ans: {},
+      t0: Date.now(),
+      title: opts.title || '刷题',
+      mode: opts.mode || 'practice'
+    };
+    save(true);
+    go('#/quiz');
+  }
+
+  function resume() { go('#/quiz'); }
+
+  /* ---------------------------------------------------------------- quiz view */
+  function viewQuiz() {
+    var s = db.sess;
+    if (!s || !s.ids.length) {
+      setTimeout(function () { go('#/'); }, 0);
+      return '<div class="page"><div class="empty"><p>没有正在进行的练习</p></div></div>';
+    }
+    var q = BY[s.ids[s.i]];
+    var done = !!s.ans[q.id];
+    var rec = s.ans[q.id] || {};
+    var pct = Math.round((s.i) * 100 / s.ids.length);
+
+    var html = '<header class="quiz-head">' +
+      '<button class="icon-btn" data-act="quit" aria-label="退出"><svg><use href="#i-back"/></svg></button>' +
+      '<div class="count"><b>' + (s.i + 1) + '</b> / ' + s.ids.length + '</div>' +
+      '<button class="icon-btn star ' + (isFav(q.id) ? 'on' : '') + '" data-act="fav" aria-label="收藏"><svg><use href="#i-star"/></svg></button>' +
+      '</header>' +
+      '<div class="quiz-progress"><i style="width:' + pct + '%"></i></div>';
+
+    html += '<div class="q-wrap fade-in">';
+    html += '<div class="q-meta"><span class="tag">' + esc(q.label) + '</span>' +
+      (q.chapter && q.chapter !== '综合' ? '<span class="tag gray">' + esc(q.chapter) + '</span>' : '') +
+      (q.num ? '<span class="tag gray">#' + esc(q.num) + '</span>' : '') +
+      (done ? (rec.ok ? '<span class="tag ok">上次答对</span>' : '<span class="tag bad">上次答错</span>') : '') +
+      '</div>';
+
+    html += '<div class="stem">' + renderStem(q) + '</div>';
+
+    // 程序填空/改错：代码就是题目本身，直接展示；编程题/读程序题的代码是参考答案，先藏起来
+    if (q.code && (q.sub === 'fill' || q.sub === 'fix')) html += renderCode(q.code);
+
+    var body = '';
+    if (q.t === 'single') body = quizSingle(q, rec, done);
+    else if (q.t === 'judge') body = quizJudge(q, rec, done);
+    else if (q.t === 'blank') body = quizBlank(q, rec, done);
+    else body = quizCode(q, rec, done);
+    html += body;
+
+    html += '</div>';
+    return html;
+  }
+
+  var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+  function quizSingle(q, rec, done) {
+    var h = '<div class="opts">';
+    for (var i = 0; i < q.opts.length; i++) {
+      var cls = 'opt';
+      if (done) {
+        if (i === q.ans) cls += ' ok';
+        else if (rec.pick === i) cls += ' bad';
+        else cls += ' dim';
+      }
+      h += '<button class="' + cls + '" data-act="pick" data-v="' + i + '"' + (done ? ' disabled' : '') + '>' +
+        '<span class="k">' + LETTERS[i] + '</span><span class="t">' + esc(q.opts[i]) + '</span></button>';
+    }
+    return h + '</div>';
+  }
+
+  function quizJudge(q, rec, done) {
+    var v = rec.pick;
+    var tcls = 'judge t', fcls = 'judge f';
+    if (done) {
+      tcls += q.ans === 1 ? ' ok' : (v === 1 ? ' bad' : ' dim');
+      fcls += q.ans === 0 ? ' ok' : (v === 0 ? ' bad' : ' dim');
+    }
+    return '<div class="judge-row">' +
+      '<button class="' + tcls + '" data-act="judge" data-v="1"' + (done ? ' disabled' : '') + '><svg><use href="#i-check"/></svg>正确</button>' +
+      '<button class="' + fcls + '" data-act="judge" data-v="0"' + (done ? ' disabled' : '') + '><svg><use href="#i-x"/></svg>错误</button>' +
+      '</div>';
+  }
+
+  function quizBlank(q, rec, done) {
+    var h = '<div class="blank-box">';
+    for (var i = 0; i < q.ans.length; i++) {
+      var part = q.ans[i];
+      var st = rec.parts ? rec.parts[i] : null;
+      var cls = st === true ? 'ok' : (st === false ? 'bad' : '');
+      var val = rec.vals && rec.vals[i] != null ? rec.vals[i] : '';
+      h += '<div class="blank-item"><label>' + esc(part.label || ('第' + (i + 1) + '空')) + '</label>' +
+        '<input type="text" data-idx="' + i + '" value="' + esc(val) + '" placeholder="输入答案" ' +
+        'autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"' + (done ? ' disabled' : '') + ' class="' + cls + '">' +
+        (st === false ? '<div class="hint">参考答案：<b>' + esc((part.alts || [])[0] || '') + '</b></div>' : '') +
+        '</div>';
+    }
+    if (!done) {
+      h += '<button class="btn block" data-act="submit-blank" style="margin-top:4px">提交答案</button>';
+    }
+    return h + '</div>';
+  }
+
+  function quizCode(q, rec, done) {
+    var inlineCode = (q.sub === 'fill' || q.sub === 'fix');
+    var h = '<div class="quiz-actions">';
+    if (!done) {
+      h += '<button class="btn ghost" data-act="reveal-code"><svg><use href="#i-eye"/></svg>看参考答案</button>';
+    } else {
+      h += '<button class="btn ghost" data-act="reveal-code"><svg><use href="#i-eye"/></svg>再看一次答案</button>';
+    }
+    h += '</div>';
+    h += '<div id="code-answer" style="display:none">' + answerHtml(q, inlineCode) + '</div>';
+    h += '<div class="answer-card"><h3><svg><use href="#i-spark"/></svg>自己评一下</h3>' +
+      '<div class="quiz-actions" style="margin-top:4px">' +
+      '<button class="btn sm ghost" data-act="selfgrade" data-v="1" style="flex:1">写出来了</button>' +
+      '<button class="btn sm danger" data-act="selfgrade" data-v="0" style="flex:1">没写出来</button>' +
+      '</div><div class="exp-text" style="margin-top:8px;font-size:.76rem">这道题没有自动判分，按自己实际完成情况点一下，会计入统计和错题本。</div></div>';
+    return h;
+  }
+
+  function answerHtml(q, skipCode) {
+    var h = '<div class="answer-card"><h3><svg><use href="#i-check"/></svg>参考答案</h3>';
+    if (q.ans && q.ans.length) {
+      q.ans.forEach(function (p) {
+        var alts = p.alts || [];
+        if (!alts.length) return;
+        h += '<div class="answer-line"><span class="lb">' + esc(p.label) + '</span>' + esc(alts[0]) + '</div>';
+        if (alts.length > 1) h += '<div class="answer-alt">也可写作：' + alts.slice(1).map(esc).join(' / ') + '</div>';
+      });
+    }
+    if (q.code && !skipCode) {
+      h += '<div style="margin-top:12px;font-size:.76rem;color:var(--text-3)">' +
+        (q.sub === 'write' ? '参考代码' : '题目代码') + '</div>' + renderCode(q.code);
+    }
+    if (q.exp) h += '<div class="exp-text">' + esc(q.exp) + '</div>';
+    if ((!q.ans || !q.ans.length) && !q.code) {
+      h += '<div class="exp-text">本题库未提供参考答案，可以先自己写，再拿给同学或老师看。</div>';
+    }
+    return h + '</div>';
+  }
+
+  /* ---------------------------------------------------------------- quiz events */
+  var fb = null;
+
+  function showFeedback(ok, title, sub) {
+    fb = $('#feedback');
+    fb.className = 'feedback ' + (ok ? 'ok' : 'bad') + ' show';
+    fb.innerHTML =
+      '<span class="fb-icon"><svg><use href="#' + (ok ? 'i-check' : 'i-x') + '"/></svg></span>' +
+      '<span class="fb-txt"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' +
+      '<button class="btn" data-act="next">' + (isLast() ? '看结果' : '下一题') + '</button>';
+  }
+
+  function isLast() {
+    var s = db.sess;
+    return !s || s.i >= s.ids.length - 1;
+  }
+
+  function currentQ() {
+    var s = db.sess;
+    return s ? BY[s.ids[s.i]] : null;
+  }
+
+  function answerSingle(pick) {
+    var q = currentQ(), s = db.sess;
+    if (!q || s.ans[q.id]) return;
+    var ok = pick === q.ans;
+    s.ans[q.id] = { pick: pick, ok: ok };
+    mark(q.id, ok);
+    save(true);
+    render();
+    showFeedback(ok, ok ? '答对了' : '答错了',
+      ok ? '正确答案 ' + LETTERS[q.ans] : '正确答案是 ' + LETTERS[q.ans] + '，看看解析再走');
+    if (ok && db.set.auto) setTimeout(function () { if (VIEW === 'quiz') nextQ(); }, 620);
+  }
+
+  function answerJudge(pick) {
+    var q = currentQ(), s = db.sess;
+    if (!q || s.ans[q.id]) return;
+    var ok = (pick === 1) === (q.ans === 1);
+    s.ans[q.id] = { pick: pick, ok: ok };
+    mark(q.id, ok);
+    save(true);
+    render();
+    showFeedback(ok, ok ? '答对了' : '答错了', '正确答案是「' + (q.ans ? '正确' : '错误') + '」');
+    if (ok && db.set.auto) setTimeout(function () { if (VIEW === 'quiz') nextQ(); }, 620);
+  }
+
+  function normAns(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\uFF01-\uFF5E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/\u3000/g, ' ')
+      .replace(/\s+/g, '')
+      .replace(/[“”"'‘’]/g, '')
+      .replace(/[。.]$/g, '')
+      .toLowerCase();
+  }
+
+  function checkBlank(q, vals) {
+    var parts = [], allOk = true;
+    for (var i = 0; i < q.ans.length; i++) {
+      var alts = (q.ans[i].alts || []).map(normAns);
+      var v = normAns(vals[i]);
+      var ok = !!v && alts.some(function (a) {
+        if (!a) return false;
+        if (a === v) return true;
+        return a.length >= 3 && v.length >= 3 && (v.indexOf(a) >= 0 || a.indexOf(v) >= 0);
+      });
+      parts.push(ok);
+      if (!ok) allOk = false;
+    }
+    return { parts: parts, ok: allOk };
+  }
+
+  function submitBlank() {
+    var q = currentQ(), s = db.sess;
+    if (!q || s.ans[q.id]) return;
+    var vals = $$('.blank-box input').map(function (el) { return el.value; });
+    if (!vals.some(function (v) { return v.trim(); })) { toast('先写点什么再提交吧'); return; }
+    var r = checkBlank(q, vals);
+    s.ans[q.id] = { ok: r.ok, vals: vals, parts: r.parts };
+    mark(q.id, r.ok);
+    save(true);
+    render();
+    var right = r.parts.filter(Boolean).length;
+    showFeedback(r.ok, r.ok ? '全对，漂亮' : (right ? '对了一部分' : '答错了'),
+      '参考答案：' + (q.ans.map(function (p) { return (p.alts || [])[0]; }).join(' / ')));
+    if (r.ok && db.set.auto) setTimeout(function () { if (VIEW === 'quiz') nextQ(); }, 700);
+  }
+
+  function selfGrade(right) {
+    var q = currentQ(), s = db.sess;
+    if (!q || s.ans[q.id]) return;
+    s.ans[q.id] = { ok: !!right, self: true };
+    mark(q.id, !!right);
+    save(true);
+    render();
+    showFeedback(!!right, right ? '记下这道会了' : '记进错题本', right ? '继续加油' : '之后在错题本里再练一遍');
+    if (right && db.set.auto) setTimeout(function () { if (VIEW === 'quiz') nextQ(); }, 620);
+  }
+
+  function nextQ() {
+    var s = db.sess;
+    if (!s) return go('#/');
+    if (s.i >= s.ids.length - 1) return finish();
+    s.i++;
+    save(true);
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function prevQ() {
+    var s = db.sess;
+    if (!s || s.i === 0) return;
+    s.i--;
+    save(true);
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function finish() {
+    var s = db.sess;
+    if (!s) return go('#/');
+    var ok = 0, bad = 0;
+    s.ids.forEach(function (id) {
+      var a = s.ans[id];
+      if (!a) return;
+      if (a.ok) ok++; else bad++;
+    });
+    window.__last = {
+      total: s.ids.length,
+      answered: ok + bad,
+      ok: ok,
+      bad: bad,
+      ms: Date.now() - s.t0,
+      title: s.title,
+      ids: s.ids.filter(function (id) { return s.ans[id] && !s.ans[id].ok; })
+    };
+    db.sess = null;
+    save(true);
+    go('#/result');
+  }
+
+  function quitQuiz() {
+    var s = db.sess;
+    if (!s) return go('#/');
+    if (Object.keys(s.ans).length === 0) { db.sess = null; save(true); return go('#/'); }
+    if (confirm('退出后进度会保留，下次可以从首页继续。确定退出吗？')) {
+      save(true);
+      go('#/');
+    }
+  }
+
+  /* ---------------------------------------------------------------- quiz DOM */
+  function afterQuizRender() {
+    var s = db.sess;
+    if (!s) return;
+    var q = BY[s.ids[s.i]];
+    var a = s.ans[q.id];
+    if (!a) return;
+    if (q.t === 'single' || q.t === 'judge') {
+      showFeedback(a.ok, a.ok ? '答对了' : '答错了',
+        q.t === 'single' ? '正确答案是 ' + LETTERS[q.ans] : '正确答案是「' + (q.ans ? '正确' : '错误') + '」');
+    } else if (q.t === 'blank') {
+      var right = (a.parts || []).filter(Boolean).length;
+      showFeedback(a.ok, a.ok ? '全对，漂亮' : (right ? '对了一部分' : '答错了'),
+        '参考答案：' + q.ans.map(function (p) { return (p.alts || [])[0]; }).join(' / '));
+    } else if (q.t === 'code' && a.self) {
+      showFeedback(a.ok, a.ok ? '已标记为会' : '已加入错题本', '');
+    }
+    if (q.t === 'code' && a.revealed) {
+      var box = $('#code-answer');
+      if (box) box.style.display = 'block';
+    }
+  }
+
+  /* ---------------------------------------------------------------- result */
+  function viewResult() {
+    var r = window.__last;
+    if (!r) {
+      return topbar('练习结果', '') + '<div class="page"><div class="empty"><p>还没有练习记录</p></div></div>';
+    }
+    var acc = r.answered ? Math.round(r.ok * 100 / r.answered) : 0;
+    var C = 2 * Math.PI * 54;
+    var off = C * (1 - acc / 100);
+    var html = topbar('练习结果', r.title || '') + '<div class="page">';
+
+    html += '<div class="result-hero">' +
+      '<div class="ring"><svg viewBox="0 0 120 120">' +
+      '<circle cx="60" cy="60" r="54" fill="none" stroke="var(--bg-2)" stroke-width="10"/>' +
+      '<circle cx="60" cy="60" r="54" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round" ' +
+      'stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/>' +
+      '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c0402f"/><stop offset="1" stop-color="#dc6a3f"/></linearGradient></defs>' +
+      '</svg><div class="val">' + acc + '%</div></div>' +
+      '<h2>' + (acc >= 90 ? '这轮状态很稳' : acc >= 70 ? '不错，再巩固一下' : acc >= 50 ? '一半一半，错题过一遍' : '别急，错题本里见') + '</h2>' +
+      '<p>共 ' + r.answered + ' 题 · 答对 ' + r.ok + ' · 答错 ' + r.bad + ' · 用时 ' + fmtTime(r.ms) + '</p>' +
+      '</div>';
+
+    html += '<div class="stat-grid" style="margin-top:18px">' +
+      '<div class="stat-box"><div class="v" style="color:var(--ok)">' + r.ok + '</div><div class="l">答对</div></div>' +
+      '<div class="stat-box"><div class="v" style="color:var(--bad)">' + r.bad + '</div><div class="l">答错（已进错题本）</div></div>' +
+      '</div>';
+
+    if (r.ids.length) {
+      html += '<div class="sec-head"><h2>错题回顾</h2><span>' + r.ids.length + ' 题</span></div><div class="list">';
+      r.ids.slice(0, 20).forEach(function (id) {
+        var q = BY[id];
+        if (!q) return;
+        html += '<button class="wrong-item" data-act="detail" data-v="' + id + '">' +
+          '<span class="txt"><p>' + esc(q.stem.split('\n')[0].slice(0, 60)) + '</p>' +
+          '<span class="tags"><span class="tag">' + esc(q.label) + '</span></span></span></button>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="quiz-actions" style="margin-top:22px">' +
+      (r.ids.length ? '<button class="btn ghost" data-act="retry-wrong">重练错题</button>' : '') +
+      '<button class="btn" data-act="home">回到首页</button></div>';
+    html += '</div>';
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- wrong book */
+  function viewWrong() {
+    var list = Q.filter(function (q) { var r = db.prog[q.id]; return r && r.st === 2; });
+    list.sort(function (a, b) { return (db.prog[b.id].t || 0) - (db.prog[a.id].t || 0); });
+    var html = topbar('错题本', list.length + ' 道待消灭', {
+      right: list.length ? '<button class="icon-btn" data-act="clear-wrong" aria-label="清空"><svg><use href="#i-trash"/></svg></button>' : ''
+    });
+    html += '<div class="page with-nav">';
+    if (!list.length) {
+      html += '<div class="empty"><svg><use href="#i-check"/></svg><p>错题本是空的，继续保持</p></div>';
+    } else {
+      html += '<div class="quiz-actions" style="margin:6px 0 14px"><button class="btn" data-act="retry-all-wrong">开始重练（' + list.length + ' 题）</button></div>';
+      html += '<div class="list">';
+      list.forEach(function (q, i) {
+        html += '<button class="wrong-item" data-act="detail" data-v="' + q.id + '">' +
+          '<span class="num">' + (i + 1) + '</span>' +
+          '<span class="txt"><p>' + esc(q.stem.replace(/\n/g, ' ').slice(0, 90)) + '</p>' +
+          '<span class="tags"><span class="tag">' + esc(q.label) + '</span>' +
+          (q.chapter !== '综合' ? '<span class="tag gray">' + esc(q.chapter) + '</span>' : '') + '</span></span></button>';
+      });
+      html += '</div>';
+    }
+    html += '</div>' + nav('/wrong');
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- stats */
+  function viewStats() {
+    var c = counts();
+    var g = groups();
+    var today = db.days[todayStr()] || 0;
+    var html = topbar('学习统计', '累计 ' + c.done + ' 题') + '<div class="page with-nav">';
+
+    html += '<div class="stat-grid">' +
+      '<div class="stat-box"><div class="v">' + c.done + '<small>题</small></div><div class="l">已完成 · 共 ' + c.total + ' 题</div></div>' +
+      '<div class="stat-box"><div class="v" style="color:var(--brand)">' + c.acc + '<small>%</small></div><div class="l">总正确率</div></div>' +
+      '<div class="stat-box"><div class="v" style="color:var(--bad)">' + c.wrong + '<small>题</small></div><div class="l">错题本</div></div>' +
+      '<div class="stat-box"><div class="v" style="color:var(--warn)">' + streak() + '<small>天</small></div><div class="l">连续学习 · 今天 ' + today + ' 题</div></div>' +
+      '</div>';
+
+    html += '<div class="sec-head"><h2>题型进度</h2></div>';
+    [['单选题'], ['判断题'], ['填空题'], ['程序填空', '程序改错', '读程序题', '编程题']].forEach(function (grp) {
+      var tot = 0, done = 0;
+      grp.forEach(function (t) { if (g.types[t]) { tot += g.types[t].total; done += g.types[t].done; } });
+      if (!tot) return;
+      var p = Math.round(done * 100 / tot);
+      html += '<div class="bar-row"><div class="h"><b>' + grp.join(' / ') + '</b><span>' + done + ' / ' + tot + '</span></div>' +
+        '<div class="b"><i style="width:' + p + '%"></i></div></div>';
+    });
+
+    html += '<div class="sec-head"><h2>章节进度</h2><span>' + g.corder.length + ' 章</span></div>';
+    g.corder.forEach(function (ch) {
+      var o = g.chapters[ch];
+      var p = Math.round(o.done * 100 / o.total);
+      html += '<div class="bar-row"><div class="h"><b>' + esc(ch) + '</b><span>' + o.done + ' / ' + o.total + '</span></div>' +
+        '<div class="b"><i style="width:' + p + '%"></i></div></div>';
+    });
+
+    html += '<div class="sec-head"><h2>快捷入口</h2></div>' +
+      '<div class="list"><button class="row-card" data-act="wrong"><span class="ic">错</span><span class="body"><span class="name">去消灭错题</span><span class="meta">' + c.wrong + ' 道待复习</span></span><span class="chev"><svg><use href="#i-chev"/></svg></span></button>' +
+      '<button class="row-card" data-act="fav"><span class="ic">藏</span><span class="body"><span class="name">收藏夹</span><span class="meta">' + c.fav + ' 道标记</span></span><span class="chev"><svg><use href="#i-chev"/></svg></span></button>' +
+      '</div>';
+
+    html += '</div>' + nav('/stats');
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- settings */
+  function viewSettings() {
+    var html = topbar('设置', '') + '<div class="page with-nav">';
+    html += '<div class="card" style="padding:4px 16px">';
+    html += '<div class="settings-row"><div class="t">字号<small>觉得字小可以调大一点</small></div>' +
+      '<div class="seg" data-act="font"><button data-v="0" class="' + (db.set.font === 0 ? 'on' : '') + '">小</button>' +
+      '<button data-v="1" class="' + (db.set.font === 1 ? 'on' : '') + '">中</button>' +
+      '<button data-v="2" class="' + (db.set.font === 2 ? 'on' : '') + '">大</button></div></div>';
+    html += '<div class="settings-row"><div class="t">答对自动下一题<small>关掉的话每次都手动点下一题</small></div>' +
+      '<button class="switch ' + (db.set.auto ? 'on' : '') + '" data-act="auto"><i></i></button></div>';
+    html += '<div class="settings-row"><div class="t">深色模式<small>也可以跟随手机系统</small></div>' +
+      '<div class="seg" data-act="theme"><button data-v="auto" class="' + (db.set.theme === 'auto' ? 'on' : '') + '">跟随</button>' +
+      '<button data-v="light" class="' + (db.set.theme === 'light' ? 'on' : '') + '">浅色</button>' +
+      '<button data-v="dark" class="' + (db.set.theme === 'dark' ? 'on' : '') + '">深色</button></div></div>';
+    html += '</div>';
+
+    html += '<div class="sec-head"><h2>题库</h2></div><div class="card" style="padding:4px 16px">';
+    html += '<div class="settings-row"><div class="t">题目总数<small>来自《思想道德与法治》期末题库</small></div><b>' + Q.length + ' 题</b></div>';
+    html += '<div class="settings-row"><div class="t">手机扫码<small>用手机扫一扫，在手机上打开这个页面</small></div>' +
+      '<a class="btn sm ghost" href="#/qr">看二维码</a></div>';
+    html += '</div>';
+
+    html += '<div class="sec-head"><h2>记录</h2><span>存在这台手机上</span></div><div class="card" style="padding:14px 16px">';
+    html += '<div style="font-size:.86rem;line-height:1.8;color:var(--text-2)">' +
+      '答题记录、错题本、收藏、正确率都保存在<b style="color:var(--text)">这台手机的浏览器</b>里，不需要任何账号，' +
+      '也不会传到别人的手机上。换一台手机、换一个浏览器、或者清空浏览器数据，就是一份新记录。</div>';
+    html += '</div>';
+
+    html += '<div class="sec-head"><h2>数据</h2></div><div class="card" style="padding:4px 16px">';
+    html += '<div class="settings-row"><div class="t">清空错题本<small>只清空错题标记，不删其他进度</small></div>' +
+      '<button class="btn sm ghost" data-act="clear-wrong">清空</button></div>';
+    html += '<div class="settings-row"><div class="t">重置全部进度<small>答题记录、收藏、统计都会清空</small></div>' +
+      '<button class="btn sm ghost" data-act="reset" style="color:var(--bad)">重置</button></div>';
+    html += '</div>';
+
+    html += '<p style="text-align:center;color:var(--text-3);font-size:.72rem;margin-top:22px;line-height:1.8">' +
+      '每位同学的进度都存在自己手机上，互不影响</p>';
+    html += '</div>' + nav('/settings');
+    return html;
+  }
+
+  /* ---------------------------------------------------------------- search */
+  function viewSearch() {
+    var html = topbar('搜索题目', '输入关键词，比如 range、列表、字典', { back: true });
+    html += '<div class="page"><div class="search-box"><svg><use href="#i-search"/></svg>' +
+      '<input id="q-input" type="search" placeholder="搜题干 / 选项 / 题号" autocomplete="off"></div><div id="results" style="margin-top:14px"></div></div>';
+    return html;
+  }
+
+  function afterSearchRender() {
+    var input = $('#q-input');
+    if (!input) return;
+    input.focus();
+    var t = null;
+    input.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { doSearch(input.value); }, 160);
+    });
+  }
+
+  function doSearch(kw) {
+    var box = $('#results');
+    kw = kw.trim().toLowerCase();
+    if (!kw) { box.innerHTML = '<div class="empty"><p>输入关键词开始搜索</p></div>'; return; }
+    var hits = [];
+    for (var i = 0; i < Q.length && hits.length < 60; i++) {
+      var q = Q[i];
+      var hay = (q.stem + ' ' + (q.opts || []).join(' ') + ' ' + (q.num || '')).toLowerCase();
+      if (hay.indexOf(kw) >= 0) hits.push(q);
+    }
+    if (!hits.length) { box.innerHTML = '<div class="empty"><p>没有找到相关题目</p></div>'; return; }
+    var html = '<div style="font-size:.74rem;color:var(--text-3);margin:0 2px 8px">找到 ' + hits.length + '+ 道</div><div class="list">';
+    hits.forEach(function (q) {
+      html += '<button class="wrong-item" data-act="detail" data-v="' + q.id + '">' +
+        '<span class="txt"><p>' + esc(q.stem.replace(/\n/g, ' ').slice(0, 90)) + '</p>' +
+        '<span class="tags"><span class="tag">' + esc(q.label) + '</span>' +
+        (q.chapter !== '综合' ? '<span class="tag gray">' + esc(q.chapter) + '</span>' : '') + '</span></span></button>';
+    });
+    box.innerHTML = html + '</div>';
+  }
+
+  /* ---------------------------------------------------------------- QR page */
+  function viewQR() {
+    var html = topbar('手机扫码进入', '用手机相机或微信扫一扫', { back: true });
+    html += '<div class="page" style="text-align:center">' +
+      '<div class="card" style="padding:22px 16px;margin-top:10px">' +
+      '<div id="qr-box" style="min-height:180px;display:flex;align-items:center;justify-content:center"></div>' +
+      '<div id="qr-url" style="margin-top:12px;font-size:.82rem;color:var(--text-2);word-break:break-all"></div>' +
+      '<div id="qr-tip" style="font-size:.74rem;color:var(--text-3);margin-top:12px;line-height:1.7"></div>' +
+      '</div>' +
+      '<button class="btn ghost block" data-act="copy-url" style="margin-top:16px">复制链接</button>' +
+      '</div>';
+    return html;
+  }
+
+  function shareUrl() {
+    var u = location.origin + location.pathname;
+    return u.replace(/index\.html$/i, "").replace(/\/$/, "") + "/";
+  }
+
+  function afterRenderCommon() {
+    if (VIEW !== 'qr') return;
+    var box = $('#qr-box'), u = $('#qr-url'), tip = $('#qr-tip');
+    if (!box) return;
+    if (location.protocol === 'file:') {
+      box.innerHTML = '<div style="color:var(--text-3);font-size:.86rem;line-height:1.8">' +
+        '这是单文件离线版，没有网址<br>把这个 html 文件发给同学就行</div>';
+      u.textContent = '';
+      if (tip) tip.innerHTML = '每个同学打开这个文件，进度就存在他自己手机里';
+      return;
+    }
+    var url = shareUrl();
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+      var svg = box.querySelector('svg');
+      if (svg) { svg.style.width = 'min(76vw,300px)'; svg.style.height = 'auto'; svg.style.background = '#fff'; svg.style.padding = '10px'; svg.style.borderRadius = '12px'; }
+    } catch (e) {
+      box.innerHTML = '<div style="color:var(--bad)">二维码生成失败，直接把下面的网址发给同学</div>';
+    }
+    u.textContent = url;
+    box.querySelector('svg') && (box.dataset.url = url);
+    if (tip) {
+      tip.innerHTML = '同学扫码打开后，记录会存在他自己的手机里<br>' +
+        '用完可以「添加到主屏幕」，下次点图标直接进';
+    }
+  }
+
+  /* ---------------------------------------------------------------- detail sheet */
+  function openDetail(id) {
+    var q = BY[id];
+    if (!q) return;
+    var r = db.prog[id];
+    var html = '<div class="stem" style="font-size:.98rem">' + renderStem(q) + '</div>';
+    if (q.code && (q.sub === 'fill' || q.sub === 'fix')) html += renderCode(q.code);
+    if (q.t === 'single') {
+      html += '<div class="opts">';
+      q.opts.forEach(function (o, i) {
+        html += '<div class="opt ' + (i === q.ans ? 'ok' : 'dim') + '"><span class="k">' + LETTERS[i] + '</span><span class="t">' + esc(o) + '</span></div>';
+      });
+      html += '</div>';
+    } else if (q.t === 'judge') {
+      html += '<div class="answer-card"><h3>正确答案</h3><div class="answer-line">' + (q.ans ? '正确' : '错误') + '</div></div>';
+    }
+    html += answerHtml(q);
+
+    var sheet = document.createElement('div');
+    sheet.id = 'sheet';
+    sheet.style.cssText = 'position:fixed;inset:0;z-index:80;background:rgba(10,12,20,.45);display:flex;align-items:flex-end;backdrop-filter:blur(2px)';
+    sheet.innerHTML = '<div style="background:var(--card);width:100%;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:fadeIn .2s ease">' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="tag">' + esc(q.label) + '</span>' +
+      (r ? '<span class="tag ' + (r.st === 1 ? 'ok' : 'bad') + '">' + (r.st === 1 ? '答对过' : '答错过') + '</span>' : '') +
+      '<span style="flex:1"></span><button class="icon-btn" data-act="close-sheet"><svg><use href="#i-x"/></svg></button></div>' +
+      html +
+      '<div class="quiz-actions"><button class="btn ghost" data-act="sheet-fav">' + (isFav(id) ? '取消收藏' : '收藏这道') + '</button>' +
+      '<button class="btn" data-act="sheet-retry">重做这道</button></div></div>';
+    document.body.appendChild(sheet);
+    document.body.style.overflow = 'hidden';
+    sheet.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-act]');
+      if (e.target === sheet) return closeSheet();
+      if (!el) return;
+      var act = el.dataset.act;
+      if (act === 'close-sheet') closeSheet();
+      if (act === 'sheet-fav') { toggleFav(id); closeSheet(); render(); }
+      if (act === 'sheet-retry') { closeSheet(); startQuiz({ ids: [id], title: '单题重做', mode: 'review' }); }
+    });
+  }
+
+  function closeSheet() {
+    var s = $('#sheet');
+    if (s) s.remove();
+    document.body.style.overflow = '';
+  }
+
+  /* ---------------------------------------------------------------- events */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) {
+      var link = e.target.closest('a[href^="#"]');
+      if (link) { /* default anchor works */ }
+      return;
+    }
+    var act = el.dataset.act;
+    var v = el.dataset.v;
+    if (v === undefined) {
+      var tv = e.target.closest('[data-v]');
+      if (tv) v = tv.dataset.v;
+    }
+
+    switch (act) {
+      case 'back': history.length > 1 ? history.back() : go('#/'); break;
+      case 'search': go('#/search'); break;
+      case 'start': startQuiz({ title: '顺序刷题', mode: 'practice' }); break;
+      case 'resume': resume(); break;
+      case 'random': startQuiz({ shuffle: true, limit: 20, title: '随机 20 题' }); break;
+      case 'wrong': {
+        var ids = buildPool({ wrongOnly: true });
+        if (!ids.length) { toast('错题本是空的'); break; }
+        go('#/wrong');
+        break;
+      }
+      case 'fav': {
+        if (VIEW === 'quiz') { var cq = currentQ(); if (cq) { toggleFav(cq.id); render(); } break; }
+        var fids = buildPool({ favOnly: true });
+        if (!fids.length) { toast('还没有收藏的题，答题时点右上角星星'); break; }
+        startQuiz({ ids: fids, title: '收藏夹' });
+        break;
+      }
+      case 'type': startQuiz({ type: v, title: v }); break;
+      case 'chapter': startQuiz({ chapter: v, title: v }); break;
+      case 'pick': answerSingle(+v); break;
+      case 'judge': answerJudge(+v); break;
+      case 'submit-blank': submitBlank(); break;
+      case 'selfgrade': selfGrade(v === '1'); break;
+      case 'reveal-code': {
+        var box = $('#code-answer');
+        if (box) box.style.display = 'block';
+        var s = db.sess; if (s) { var qq = currentQ(); if (qq && s.ans[qq.id]) { s.ans[qq.id].revealed = true; save(); } }
+        break;
+      }
+      case 'next': nextQ(); break;
+      case 'quit': quitQuiz(); break;
+      case 'home': go('#/'); break;
+      case 'detail': openDetail(v); break;
+      case 'retry-wrong': {
+        var rw = window.__last ? window.__last.ids : [];
+        if (!rw.length) { toast('这轮没有错题'); break; }
+        startQuiz({ ids: rw, title: '错题重练' });
+        break;
+      }
+      case 'retry-all-wrong': {
+        var wid = buildPool({ wrongOnly: true, shuffle: true });
+        if (!wid.length) { toast('错题本是空的'); break; }
+        startQuiz({ ids: wid, title: '错题重练' });
+        break;
+      }
+      case 'clear-wrong': {
+        if (!confirm('清空错题本？其他答题记录不受影响。')) break;
+        var n = 0, now = Date.now();
+        for (var k in db.prog) if (db.prog[k].st === 2) { db.prog[k].st = 0; db.prog[k].t = now; n++; }
+        save(true); render(); toast('已清空 ' + n + ' 道错题标记');
+        break;
+      }
+      case 'reset': {
+        if (!confirm('确定重置全部进度吗？此操作不可恢复。')) break;
+        db.prog = {}; db.fav = {}; db.days = {}; db.sess = null;
+        save(true);
+        render(); toast('已重置');
+        break;
+      }
+      case 'font': db.set.font = +v; save(true); render(); break;
+      case 'theme': db.set.theme = v; save(true); render(); break;
+      case 'auto': db.set.auto = !db.set.auto; save(true); render(); break;
+      case 'copy-url': {
+        var url = location.protocol === 'file:' ? location.href : shareUrl();
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('链接已复制'); });
+        else toast(url);
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (VIEW === 'quiz') {
+      if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
+        var q = currentQ();
+        if (q && q.t === 'single' && +e.key <= q.opts.length) answerSingle(+e.key - 1);
+        if (q && q.t === 'judge') answerJudge(+e.key === 1 ? 1 : 0);
+      }
+      if (e.key === 'Enter') { if (!$('#feedback').classList.contains('show')) { var b = $('[data-act="submit-blank"]'); if (b) b.click(); } else nextQ(); }
+      if (e.key === 'ArrowRight') nextQ();
+      if (e.key === 'ArrowLeft') prevQ();
+    }
+    if (e.key === 'Escape') closeSheet();
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target.matches('.blank-box input') && e.key === 'Enter') { /* handled in keydown */ }
+  });
+
+  /* swipe left/right on quiz */
+  var tx = 0, ty = 0;
+  document.addEventListener('touchstart', function (e) {
+    if (VIEW !== 'quiz') return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (VIEW !== 'quiz') return;
+    var dx = e.changedTouches[0].clientX - tx;
+    var dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 80 && Math.abs(dy) < 50) {
+      if (dx < 0) nextQ(); else prevQ();
+    }
+  }, { passive: true });
+
+  // 页面被关掉 / 切走时，只把「确实还没落盘」的改动写进去（避免旧页面覆盖新数据）
+  window.addEventListener('pagehide', function () {
+    if (!pendingSave) return;
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+    pendingSave = false;
+  });
+
+  /* ---------------------------------------------------------------- boot */
+  if (!Q.length) {
+    $('#app').innerHTML = '<div class="page"><div class="empty"><p>题库没有加载成功，请刷新页面</p></div></div>';
+  } else {
+    render();
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+})();
+
+</script>
+</body>
+</html>
